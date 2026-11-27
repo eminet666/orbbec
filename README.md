@@ -55,12 +55,23 @@ python -m pip install torch torchvision --index-url https://download.pytorch.org
 ```
 python -m pip install -r requirements.txt
 ```
+- Créer l'arborescence du projet
+```
+python makearbo.py
+```
 
 ### 3 _ SDK orbbec
-Installer le repostory github du SDK
+- Installer le repostory github du SDK
 ```
 git clone https://github.com/orbbec/pyorbbecsdk.git
 ```
+- Copier les executables compilés (3 fichiers, 1 dossier)
+Copier le contenu du dossier assets/pyd_dll dans le dossier pyorbbecsdk  
+Copier le contenu du dossier assets/pyd_dll dans le dossier .venv312/Lib/site-packages  
+Enlever l'extension .tmp du fichier pyorbbecsdk.pyd
+
+-----------------------
+
 
 fichier d'install .md à afficher avec ctrl+maj+v (natif linux, windows sous vscode)
 Releases · orbbec/OrbbecSDK · GitHubhttps://github.com/orbbec/OrbbecSDK_v2/releases télécharger le version OrbbecSDK_v2.10.6_win64.exe pour windows 11Installer le logiciel le démarrer mais pour l'utiliser il faut une caméra
