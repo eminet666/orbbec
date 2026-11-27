@@ -304,6 +304,14 @@ _rest_pose = rm.retarget(np.repeat(_J[:1] * 0 + np.stack([_pt[k] for k in sorted
 check("transfert : tronc de dos droit -> quaternions du tronc proches de l'identité à plus de 20° près",
       all(abs(_rest_pose["quats"][n][0][0]) > 0.98 for n in ("Hips", "Spine", "LeftArm")), "pose de repos du danseur = repos du modèle")
 
+# ---- 4e. modèle sans Spine1 (Rigify : hips, spine, chest) ------------------------------------------
+_ends2 = {n: v for n, v in _ends.items() if n != "Spine1"}
+_rr2 = {n: v for n, v in _rrm.items() if n != "Spine1"}
+_res2 = rm.retarget(_J, _ends2, _rr2, fps=30.0, smooth=0.0)
+_fk2 = rm.model_fk_dirs(_res2, _ends2, _rr2)
+_err2 = max(np.degrees(np.arccos(np.clip(np.sum(_fk2[n] * _res2["dirs"][n], -1), -1, 1))).max() for n in rm.LIMB_CHECK)
+check("transfert sans Spine1 : os absents ignorés, membres < 0,5°", "Spine1" not in _res2["quats"] and _err2 < 0.5, f"{_err2:.3f}°")
+
 # ---- 5. test complet sur un vrai .bag avec un détecteur factice ------------------------------------
 if len(sys.argv) > 1:
     from orbbec_core.extract import extract_skeleton

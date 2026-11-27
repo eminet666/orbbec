@@ -270,6 +270,14 @@ def mat_to_quat(R):
     return q
 
 
+def eff_parent(n, have):
+    """Parent le plus proche présent dans `have` (ex. Spine2 -> Spine si le modèle n'a pas de Spine1)."""
+    p = PARENT[n]
+    while p is not None and p not in have:
+        p = PARENT[p]
+    return p
+
+
 # ----------------------------------------------------------------------------- pose
 def compute_pose(J, rest_rot=None, ankle_h=0.08):
     """
@@ -307,13 +315,16 @@ def quat_to_mat(q):
 
 
 def forward_kinematics(pose):
-    """Rejoue la pose comme Blender (matrix_basis -> positions des têtes/queues) : sert au contrôle d'erreur."""
+    """Rejoue la pose comme Blender (matrix_basis -> positions des têtes/queues) : sert au contrôle d'erreur.
+    Les os absents de pose['rest_rot'] (modèle sans Spine1, par ex.) sont ignorés."""
     rh, rt, Rr = pose["rest_heads"], pose["rest_tails"], pose["rest_rot"]
-    T = pose["loc"].shape[0]
+    have = set(Rr)
     Pr, head, tail = {}, {}, {}
     for n in NAMES:
+        if n not in have:
+            continue
         Q = quat_to_mat(pose["quats"][n])
-        par = PARENT[n]
+        par = eff_parent(n, have)
         if par is None:
             Pr[n] = Rr[n] @ Q
             head[n] = rh[n] + pose["loc"] @ Rr[n].T
@@ -373,6 +384,7 @@ LIMB_CHECK = [n for n in NAMES if n not in TRUNK]
 
 
 def retarget(J, model_ends, rest_rot, W=None, fps=30.0, smooth=0.05):
+    # model_ends / rest_rot ne contiennent que les os que le modèle possède ; les autres (ex. Spine1) sont ignorés
     """
     Transfère le mouvement de J (T,33,3 monde) sur un modèle dont on connaît, par os, (tête, queue) au repos
     (model_ends, MONDE, mètres, tableaux (3,)) et la rotation de repos (rest_rot, espace de l'armature).
@@ -385,15 +397,22 @@ def retarget(J, model_ends, rest_rot, W=None, fps=30.0, smooth=0.05):
     P = skeleton_points(J)
     L = measure_lengths(P, np.ones(len(J), bool))
     F0my = bone_frames(rest_points(L))
-    ends = {n: (np.asarray(h, float)[None], np.asarray(t, float)[None]) for n, (h, t) in model_ends.items()}
+    R0my = rest_points(L)
+    ends = {}
+    for n, _, h, t in BONES:                                       # os absents du modèle : repère de repos du danseur (sans effet)
+        ends[n] = tuple(np.asarray(x, float)[None] for x in model_ends[n]) if n in model_ends else (R0my[h], R0my[t])
     dummy = {"_sideH": np.array([[2.0, 0, 0]]), "_sideS": np.array([[2.0, 0, 0]]), "_sideHead": np.array([[2.0, 0, 0]])}
     F0m = bone_frames(dummy, ends=ends, override={n: F0my[n] for n in TRUNK})
     F = bone_frames(P)
     D = {n: F[n] @ F0m[n][0].T for n in NAMES}                      # monde : repère de repos du modèle -> repère cible
+    have = set(rest_rot)
     quats = {}
     for n in NAMES:
+        if n not in have:
+            continue
         Rb = rest_rot[n]
-        rel = D[n] if PARENT[n] is None else np.swapaxes(D[PARENT[n]], -1, -2) @ D[n]
+        par = eff_parent(n, have)
+        rel = D[n] if par is None else np.swapaxes(D[par], -1, -2) @ D[n]
         quats[n] = smooth_quats(mat_to_quat(Rb.T @ (W.T @ rel @ W) @ Rb), fps, smooth)
     dirs = {n: F[n][..., :, 1] for n in NAMES}                      # directions cibles (après limitation de flexion)
     return dict(quats=quats, lengths=L, dirs=dirs)
@@ -404,6 +423,6 @@ def model_fk_dirs(res, model_ends_arm, rest_rot):
     rh = {n: np.asarray(h, float) for n, (h, t) in model_ends_arm.items()}
     rt = {n: np.asarray(t, float) for n, (h, t) in model_ends_arm.items()}
     pose = dict(rest_heads=rh, rest_tails=rt, rest_rot=rest_rot, quats=res["quats"],
-                loc=np.zeros((len(res["quats"][NAMES[0]]), 3)))
+                loc=np.zeros((len(next(iter(res["quats"].values()))), 3)))
     head, tail = forward_kinematics(pose)
-    return {n: _unit(tail[n] - head[n]) for n in NAMES}
+    return {n: _unit(tail[n] - head[n]) for n in NAMES if n in head}

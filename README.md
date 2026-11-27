@@ -1,22 +1,34 @@
 ## Installation Windows
 
-
 ### 0 _ dossier
+- Créer un dossier **orbbec**
 - Ouvrir une nouvelle fenêtre VScode
-- Créer un dossier orbbec
 - File>Save Workplace as ... 
 
-### 1 _ dossier PROJETS
+### 1 _ versioning git
+- verifier si git est installé : 
+```
+git --version
+git config --list 
+```
+- sinon télécharger git : https://git-scm.com/install/windows  
+Choisir la version **Standalone Installer : Git for Windows/x64 Setup**
+```
+git config --global user.name "Votre Nom" 
+git config --global user.email "votre.email@exemple.com"
+```
+
+### 2 _ dossier PROJETS
 Installer le repostory github du SDK
 ```
 git clone https://github.com/eminet666/orbbec.git
 ```
 
-### 2 _ python 3.12
+### 3 _ python 3.12
 Dans un terminal : 
-- Vérifier les versions disponibles : 
+- Vérifier que python est installé et que la version 3.12 est bien installée : 
 ```
-python --version ou py -0
+py -0
 ```
 - Si la version 3.12 n'est pas installée, télécharger la version 3.12.7 - Oct. 1, 2024.   
 Attention, décochez Add python.exe to PATH, s'il y a déjà une version python installée.
@@ -25,6 +37,20 @@ Attention, décochez Add python.exe to PATH, s'il y a déjà une version python 
 python -m venv .venv312
 ./.venv312/Scripts/Activate.ps1
 python.exe -m pip install --upgrade pip
+```
+- si votre PC dispose d'une carte graphique GPU NVIDIA compatible (RTX.), installer pytorch et torchvision pour CUDA :  
+
+| Composant | Rôle principal | Couche technique |
+| :--- | :--- | :--- |
+| **CUDA** | Exécuter des calculs en parallèle sur un GPU NVIDIA | Matériel / Pilotes NVIDIA |
+| **PyTorch** | Créer, entraîner et exécuter des réseaux de neurones en Python | Framework de Deep Learning |
+| **torchvision** | Manipuler des images, des vidéos et des modèles visuels prêts à l'emploi | Extension spécialisée de PyTorch |
+
+```
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+```
+- Installer les dépendances python
+```
 python -m pip install -r requirements.txt
 ```
 
@@ -33,12 +59,6 @@ Installer le repostory github du SDK
 ```
 git clone https://github.com/orbbec/pyorbbecsdk.git
 ```
-
-### 4 _ versioning git
-- verifier la version de git --version
-télécharger https://git-scm.com/install/windowsChoisir : Standalone Installer : Git for Windows/x64 Setup
-git config --global user.name "Votre Nom" git config --global user.email "votre.email@exemple.com"
-
 
 fichier d'install .md à afficher avec ctrl+maj+v (natif linux, windows sous vscode)
 Releases · orbbec/OrbbecSDK · GitHubhttps://github.com/orbbec/OrbbecSDK_v2/releases télécharger le version OrbbecSDK_v2.10.6_win64.exe pour windows 11Installer le logiciel le démarrer mais pour l'utiliser il faut une caméra
