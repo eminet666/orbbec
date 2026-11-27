@@ -4,7 +4,7 @@ from tkinter import ttk
 
 from ..module import Module
 from ..paths import DIR_CAPTURES_BAG, DIR_CAPTURES_NPX, DIR_CAPTURES_TXT, find_latest_file
-from ..theme import (BTN_BLUE, BTN_GREEN, C_BG_CARD, C_BG_INPUT, StudioButton, labeled_entry, make_card,
+from ..theme import (BTN_BLUE, BTN_GREEN, C_BG_INPUT, StudioButton, labeled_entry, make_card,
                      make_check, make_label, make_radio, make_row)
 from ..widgets import FilePicker, require_file
 

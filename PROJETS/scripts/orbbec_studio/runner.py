@@ -19,6 +19,7 @@ class ScriptRunner:
         self.name = ""
         self._on_success = None
         self._queue: queue.Queue = queue.Queue()
+        self.detached: list[subprocess.Popen] = []     # fenêtres séparées (lecteur...)
         ctx.root.after(60, self._poll)
 
     @property
@@ -52,6 +53,31 @@ class ScriptRunner:
         except Exception as exc:
             self._queue.put(("error", str(exc)))
 
+    def spawn(self, script: str, args: list[str], on_exit=None):
+        """Lance un script dans sa propre fenêtre, sans bloquer le runner principal.
+        Sortie reprise dans la console ; on_exit(code) appelé à la fermeture."""
+        path = os.path.join(SCRIPT_DIR, script)
+        if not os.path.isfile(path):
+            messagebox.showerror("Script manquant", f"Fichier introuvable :\n{path}")
+            return None
+        cmd = [sys.executable, "-u", path] + args
+        self.log(f"\n[{datetime.now():%H:%M:%S}] $ {' '.join(cmd)}\n", "cmd")
+        proc = subprocess.Popen(cmd, cwd=SCRIPT_DIR, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace", bufsize=1)
+        self.detached.append(proc)
+
+        def pump():
+            for line in proc.stdout:
+                self._queue.put(("dline", line))
+            self._queue.put(("dexit", (proc, proc.wait(), script, on_exit)))
+        threading.Thread(target=pump, daemon=True).start()
+        return proc
+
+    def close(self):
+        for p in self.detached:
+            if p.poll() is None:
+                p.terminate()
+
     def stop(self):
         if not self.busy:
             return
@@ -71,6 +97,15 @@ class ScriptRunner:
                 kind, payload = self._queue.get_nowait()
                 if kind == "line":
                     self.log(payload, self._tag(payload))
+                elif kind == "dline":
+                    self.log(payload, self._tag(payload))
+                elif kind == "dexit":
+                    proc, rc, script, cb = payload
+                    if proc in self.detached:
+                        self.detached.remove(proc)
+                    self.log(f"[FIN] {script} fermé (code {rc})\n", "ok" if rc == 0 else "err")
+                    if callable(cb):
+                        cb(rc)
                 elif kind == "error":
                     self.log(f"[ERREUR LANCEMENT] {payload}\n", "err")
                     self._finish(-1)

@@ -5,7 +5,7 @@ from tkinter import filedialog, ttk
 
 from .context import Context
 from .paths import list_files
-from .theme import BTN_GREY, C_BG_CARD, StudioButton
+from .theme import C_BG_CARD, StudioButton
 
 
 class FilePicker(tk.Frame):
@@ -14,11 +14,11 @@ class FilePicker(tk.Frame):
     - liste le dossier (plus récent en tête), affiche les noms de fichiers ;
     - sélectionne automatiquement le plus récent si rien (ou fichier disparu) ;
     - plusieurs pickers de même clé restent synchronisés ;
-    - Actualiser = relire le dossier ; Dernier = forcer le plus récent.
+    - boutons de tête optionnels (ex. « ▶ Lire ») avant Parcourir ; Actualiser relit le dossier.
     """
 
     def __init__(self, parent, ctx: Context, key: str, folder: str, pattern: str,
-                 filetypes=None, bg=C_BG_CARD, on_change=None):
+                 filetypes=None, bg=C_BG_CARD, on_change=None, lead_buttons=()):
         super().__init__(parent, bg=bg)
         self.ctx, self.key, self.folder, self.pattern = ctx, key, folder, pattern
         self.filetypes = filetypes or [("Fichiers", pattern), ("Tous", "*.*")]
@@ -29,9 +29,12 @@ class FilePicker(tk.Frame):
         self.combo = ttk.Combobox(self, textvariable=self.var, state="readonly", width=60)
         self.combo.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         self.combo.bind("<<ComboboxSelected>>", lambda _e: self._picked())
+        self.combo.pack_forget()
+        for text, command, color in lead_buttons:          # [(texte, commande, couleur), ...]
+            StudioButton(self, text, command, color=color).pack(side=tk.LEFT, padx=(0, 8))
+        self.combo.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         StudioButton(self, "Parcourir...", self._browse).pack(side=tk.LEFT, padx=(0, 6))
-        StudioButton(self, "↻ Actualiser", self.refresh).pack(side=tk.LEFT, padx=(0, 6))
-        StudioButton(self, "Dernier", self.select_latest, color=BTN_GREY).pack(side=tk.LEFT)
+        StudioButton(self, "↻ Actualiser", self.refresh).pack(side=tk.LEFT)
 
         ctx.on(f"{key}_changed", self._external_change)
         ctx.on("refresh", self.refresh)
@@ -59,18 +62,16 @@ class FilePicker(tk.Frame):
             self.var.set("")
             self.ctx.set(self.key, "")
 
-    def select_latest(self):
-        files = list_files(self.folder, self.pattern)
-        if files:
-            self.refresh()
-            self.ctx.set(self.key, files[0])
-
     def _picked(self):
         path = self._map.get(self.var.get(), "")
         self.ctx.set(self.key, path)
 
     def _browse(self):
-        p = filedialog.askopenfilename(initialdir=self.folder, filetypes=self.filetypes)
+        # Boîte de dialogue ouverte dans le dossier du pipeline, fichier le plus récent présélectionné.
+        latest = list_files(self.folder, self.pattern)[:1]
+        p = filedialog.askopenfilename(initialdir=os.path.normpath(self.folder),
+                                       initialfile=os.path.basename(latest[0]) if latest else "",
+                                       filetypes=self.filetypes)
         if p:
             p = os.path.normpath(p)
             self._map[os.path.basename(p)] = p

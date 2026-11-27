@@ -6,7 +6,23 @@ import sys
 from tkinter import messagebox
 
 SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ...\PROJETS\scripts
-PROJETS_DIR = os.path.dirname(SCRIPT_DIR)
+
+
+def _find_projets_dir() -> str:
+    """PROJETS = dossier qui contient captures\\bag. Variable d'environnement ORBBEC_PROJETS prioritaire,
+    sinon on remonte depuis scripts\\ et on prend le premier dossier ayant captures\\bag."""
+    env = os.environ.get("ORBBEC_PROJETS", "")
+    if env and os.path.isdir(env):
+        return os.path.abspath(env)
+    cur = SCRIPT_DIR
+    for _ in range(4):
+        if os.path.isdir(os.path.join(cur, "captures", "bag")):
+            return cur
+        cur = os.path.dirname(cur)
+    return os.path.dirname(SCRIPT_DIR)
+
+
+PROJETS_DIR = _find_projets_dir()
 
 DIR_CAPTURES_BAG = os.path.join(PROJETS_DIR, "captures", "bag")
 DIR_CAPTURES_NPX = os.path.join(PROJETS_DIR, "captures", "npx")

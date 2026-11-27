@@ -112,6 +112,7 @@ class StudioApp(tk.Tk):
             if not messagebox.askyesno("Quitter", "Un script tourne encore. L'arrêter et quitter ?"):
                 return
             self.ctx.runner.stop()
+        self.ctx.runner.close()
         for m in self.modules:
             m.close()
         self.destroy()
