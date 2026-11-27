@@ -1,15 +1,10 @@
 ## Installation Windows
 
-### 0 _ dossier
-- Créer un dossier **orbbec**
-- Ouvrir une nouvelle fenêtre VScode
-- File>Save Workplace as ... 
-
-### 1 _ versioning git
+### 0 _ versioning git
+Ouvrir un terminal windows : 
 - verifier si git est installé : 
 ```
 git --version
-git config --list 
 ```
 - sinon télécharger git : https://git-scm.com/install/windows  
 Choisir la version **Standalone Installer : Git for Windows/x64 Setup**
@@ -18,11 +13,17 @@ git config --global user.name "Votre Nom" 
 git config --global user.email "votre.email@exemple.com"
 ```
 
-### 2 _ dossier PROJETS
-Installer le repostory github du SDK
+### 1 _ dossier PROJETS
+- cloner le dépot qui crée un dossier **orbbec**
 ```
 git clone https://github.com/eminet666/orbbec.git
 ```
+- L'ouvrir une nouvelle fenêtre VScode
+- File>Save Workplace as ... 
+
+### 2 _ dossier PROJETS
+Installer le repostory github du SDK
+
 
 ### 3 _ python 3.12
 Dans un terminal : 
