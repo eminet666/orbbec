@@ -1,5 +1,4 @@
 ## Installation Windows
-ohoh
   
 ### 0 _ versioning git
 Ouvrir un terminal windows : 
