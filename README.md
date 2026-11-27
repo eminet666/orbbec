@@ -35,7 +35,7 @@ py -0
 Attention, décochez Add python.exe to PATH, s'il y a déjà une version python installée.
 - Créer un environnement virtuel : 
 ```
-python -m venv .venv312
+py -3.12 -m venv .venv312
 ./.venv312/Scripts/Activate.ps1
 python.exe -m pip install --upgrade pip
 ```
