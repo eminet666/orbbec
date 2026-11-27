@@ -1,0 +1,18 @@
+# Orbbec Studio - dépendances minimales (Python 3.12, Windows)
+#
+# ORDRE D'INSTALLATION (voir les instructions) :
+#   1) torch + torchvision en version CUDA  (avant tout le reste)
+#   2) pip install -r requirements.txt
+#
+# Ne PAS installer opencv-contrib-python en plus d'opencv-python.
+
+numpy
+opencv-python
+scipy
+lz4
+mediapipe
+ultralytics
+lap
+
+# Plus tard (phase 2 : plan du sol, maillages, export .ply) :
+# open3d

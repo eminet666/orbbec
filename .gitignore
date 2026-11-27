@@ -1,0 +1,50 @@
+# ==========================================
+# Dossiers spécifiques au projet
+# ==========================================
+/eminet_orbbec.code-workspace
+.venv312/
+/pyorbbecsdk/
+**/assets/
+**/captures/
+**/exports/
+**/z_*/
+z_*
+
+# ==========================================
+# Environnements virtuels Python (sécurité)
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Caches et fichiers compilés Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# Outils de test, qualité et Jupyter
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ==========================================
+# Variables d'environnement et secrets
+# ==========================================
+.env
+.env.*
+
+# ==========================================
+# VS Code & Fichiers système
+# ==========================================
+.vscode/
+.DS_Store
+Thumbs.db

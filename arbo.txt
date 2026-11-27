@@ -1,0 +1,2890 @@
+Structure du dossier pour le volume Data
+Le numéro de série du volume est 3E64-68DF
+D:.
++---.venv312
+|   +---Include
+|   +---Lib
+|   |   \---site-packages
+|   |       +---absl
+|   |       |   +---flags
+|   |       |   |   \---__pycache__
+|   |       |   +---logging
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---absl_py-2.5.1.dist-info
+|   |       |   \---licenses
+|   |       +---anyio
+|   |       |   +---abc
+|   |       |   |   \---__pycache__
+|   |       |   +---streams
+|   |       |   |   \---__pycache__
+|   |       |   +---_backends
+|   |       |   |   \---__pycache__
+|   |       |   +---_core
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---anyio-4.16.0.dist-info
+|   |       |   \---licenses
+|   |       +---certifi
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---certifi-2026.10.23.dist-info
+|   |       |   \---licenses
+|   |       +---cffi
+|   |       |   \---__pycache__
+|   |       +---cffi-2.1.1.dist-info
+|   |       |   \---licenses
+|   |       +---charset_normalizer
+|   |       |   +---cli
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---charset_normalizer-3.5.2.dist-info
+|   |       |   \---licenses
+|   |       +---contourpy
+|   |       |   +---util
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---contourpy-1.4.0.dist-info
+|   |       |   \---licenses
+|   |       +---cv2
+|   |       |   +---aruco
+|   |       |   +---barcode
+|   |       |   +---ccm
+|   |       |   +---cuda
+|   |       |   +---data
+|   |       |   |   \---__pycache__
+|   |       |   +---detail
+|   |       |   +---dnn
+|   |       |   +---Error
+|   |       |   +---fisheye
+|   |       |   +---flann
+|   |       |   +---instr
+|   |       |   +---ipp
+|   |       |   +---mat_wrapper
+|   |       |   |   \---__pycache__
+|   |       |   +---mcc
+|   |       |   +---misc
+|   |       |   |   \---__pycache__
+|   |       |   +---ocl
+|   |       |   +---ogl
+|   |       |   +---parallel
+|   |       |   +---samples
+|   |       |   +---segmentation
+|   |       |   +---slam
+|   |       |   +---typing
+|   |       |   |   \---__pycache__
+|   |       |   +---utils
+|   |       |   |   +---fs
+|   |       |   |   +---logging
+|   |       |   |   +---nested
+|   |       |   |   \---__pycache__
+|   |       |   +---videoio_registry
+|   |       |   +---viz3d
+|   |       |   \---__pycache__
+|   |       +---cycler
+|   |       |   \---__pycache__
+|   |       +---cycler-0.12.1.dist-info
+|   |       +---dateutil
+|   |       |   +---parser
+|   |       |   |   \---__pycache__
+|   |       |   +---tz
+|   |       |   |   \---__pycache__
+|   |       |   +---zoneinfo
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---filelock
+|   |       |   +---_soft_rw
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---filelock-4.2.4.dist-info
+|   |       |   \---licenses
+|   |       +---flatbuffers
+|   |       |   \---__pycache__
+|   |       +---flatbuffers-25.12.19.dist-info
+|   |       +---fontTools
+|   |       |   +---cffLib
+|   |       |   |   \---__pycache__
+|   |       |   +---colorLib
+|   |       |   |   \---__pycache__
+|   |       |   +---config
+|   |       |   |   \---__pycache__
+|   |       |   +---cu2qu
+|   |       |   |   \---__pycache__
+|   |       |   +---designspaceLib
+|   |       |   |   \---__pycache__
+|   |       |   +---diff
+|   |       |   |   \---__pycache__
+|   |       |   +---encodings
+|   |       |   |   \---__pycache__
+|   |       |   +---feaLib
+|   |       |   |   \---__pycache__
+|   |       |   +---merge
+|   |       |   |   \---__pycache__
+|   |       |   +---misc
+|   |       |   |   +---filesystem
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---plistlib
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---mtiLib
+|   |       |   |   \---__pycache__
+|   |       |   +---otlLib
+|   |       |   |   +---optimize
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---pens
+|   |       |   |   \---__pycache__
+|   |       |   +---qu2cu
+|   |       |   |   \---__pycache__
+|   |       |   +---subset
+|   |       |   |   \---__pycache__
+|   |       |   +---svgLib
+|   |       |   |   +---path
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---t1Lib
+|   |       |   |   \---__pycache__
+|   |       |   +---ttLib
+|   |       |   |   +---tables
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---ufoLib
+|   |       |   |   \---__pycache__
+|   |       |   +---unicodedata
+|   |       |   |   \---__pycache__
+|   |       |   +---varLib
+|   |       |   |   +---avar
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---instancer
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---voltLib
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---fonttools-4.68.0.dist-info
+|   |       |   \---licenses
+|   |       +---fsspec
+|   |       |   +---implementations
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   \---abstract
+|   |       |   |       \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---fsspec-2026.9.0.dist-info
+|   |       |   \---licenses
+|   |       +---functorch
+|   |       |   +---compile
+|   |       |   |   \---__pycache__
+|   |       |   +---dim
+|   |       |   |   \---__pycache__
+|   |       |   +---einops
+|   |       |   |   \---__pycache__
+|   |       |   +---experimental
+|   |       |   |   \---__pycache__
+|   |       |   +---_src
+|   |       |   |   +---aot_autograd
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---eager_transforms
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---make_functional
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---vmap
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---h11
+|   |       |   \---__pycache__
+|   |       +---h11-0.16.0.dist-info
+|   |       |   \---licenses
+|   |       +---httpcore
+|   |       |   +---_async
+|   |       |   |   \---__pycache__
+|   |       |   +---_backends
+|   |       |   |   \---__pycache__
+|   |       |   +---_sync
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---httpcore-1.0.9.dist-info
+|   |       |   \---licenses
+|   |       +---httpx
+|   |       |   +---_transports
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---httpx-0.28.1.dist-info
+|   |       |   \---licenses
+|   |       +---idna
+|   |       |   \---__pycache__
+|   |       +---idna-3.20.dist-info
+|   |       |   \---licenses
+|   |       +---jinja2
+|   |       |   \---__pycache__
+|   |       +---jinja2-3.1.6.dist-info
+|   |       |   \---licenses
+|   |       +---kiwisolver
+|   |       |   \---__pycache__
+|   |       +---kiwisolver-1.5.1.dist-info
+|   |       |   \---licenses
+|   |       +---lap
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---lap-0.5.14.dist-info
+|   |       |   \---licenses
+|   |       +---lz4
+|   |       |   +---block
+|   |       |   |   \---__pycache__
+|   |       |   +---frame
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---lz4-4.4.5.dist-info
+|   |       |   \---licenses
+|   |       +---markupsafe
+|   |       |   \---__pycache__
+|   |       +---markupsafe-3.0.3.dist-info
+|   |       |   \---licenses
+|   |       +---matplotlib
+|   |       |   +---axes
+|   |       |   |   \---__pycache__
+|   |       |   +---backends
+|   |       |   |   +---qt_editor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---web_backend
+|   |       |   |   |   +---css
+|   |       |   |   |   \---js
+|   |       |   |   \---__pycache__
+|   |       |   +---mpl-data
+|   |       |   |   +---fonts
+|   |       |   |   |   +---afm
+|   |       |   |   |   +---pdfcorefonts
+|   |       |   |   |   \---ttf
+|   |       |   |   +---images
+|   |       |   |   +---plot_directive
+|   |       |   |   +---sample_data
+|   |       |   |   |   \---axes_grid
+|   |       |   |   \---stylelib
+|   |       |   +---projections
+|   |       |   |   \---__pycache__
+|   |       |   +---sphinxext
+|   |       |   |   \---__pycache__
+|   |       |   +---style
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   +---jpl_units
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   +---tri
+|   |       |   |   \---__pycache__
+|   |       |   +---_api
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---matplotlib-3.11.2.dist-info
+|   |       +---mediapipe
+|   |       |   +---modules
+|   |       |   |   +---hand_landmark
+|   |       |   |   \---objectron
+|   |       |   +---tasks
+|   |       |   |   +---c
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---metadata
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---python
+|   |       |   |   |   +---audio
+|   |       |   |   |   |   +---core
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---benchmark
+|   |       |   |   |   |   +---vision
+|   |       |   |   |   |   |   +---core
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---components
+|   |       |   |   |   |   +---containers
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---processors
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---utils
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---core
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---decision
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---metadata
+|   |       |   |   |   |   +---metadata_writers
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---retrieval
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---test
+|   |       |   |   |   |   +---audio
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---text
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---vision
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---text
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---vision
+|   |       |   |   |   |   +---core
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---mediapipe-1.2.3.dist-info
+|   |       |   \---licenses
+|   |       +---mpl_toolkits
+|   |       |   +---axes_grid1
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---axisartist
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---mplot3d
+|   |       |       +---tests
+|   |       |       |   \---__pycache__
+|   |       |       \---__pycache__
+|   |       +---mpmath
+|   |       |   +---calculus
+|   |       |   |   \---__pycache__
+|   |       |   +---functions
+|   |       |   |   \---__pycache__
+|   |       |   +---libmp
+|   |       |   |   \---__pycache__
+|   |       |   +---matrices
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---mpmath-1.3.0.dist-info
+|   |       +---networkx
+|   |       |   +---algorithms
+|   |       |   |   +---approximation
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---assortativity
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---bipartite
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---centrality
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---coloring
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---community
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---components
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---connectivity
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---flow
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---isomorphism
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---link_analysis
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---minors
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---operators
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---shortest_paths
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---traversal
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tree
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---classes
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---drawing
+|   |       |   |   +---tests
+|   |       |   |   |   +---baseline
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---generators
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---linalg
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---readwrite
+|   |       |   |   +---json_graph
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   +---utils
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---networkx-3.7.dist-info
+|   |       |   \---licenses
+|   |       +---numpy
+|   |       |   +---char
+|   |       |   |   \---__pycache__
+|   |       |   +---core
+|   |       |   |   \---__pycache__
+|   |       |   +---ctypeslib
+|   |       |   |   \---__pycache__
+|   |       |   +---doc
+|   |       |   |   \---__pycache__
+|   |       |   +---f2py
+|   |       |   |   +---src
+|   |       |   |   +---tests
+|   |       |   |   |   +---src
+|   |       |   |   |   |   +---abstract_interface
+|   |       |   |   |   |   +---array_from_pyobj
+|   |       |   |   |   |   +---assumed_shape
+|   |       |   |   |   |   +---block_docstring
+|   |       |   |   |   |   +---callback
+|   |       |   |   |   |   +---cli
+|   |       |   |   |   |   +---common
+|   |       |   |   |   |   +---crackfortran
+|   |       |   |   |   |   +---f2cmap
+|   |       |   |   |   |   +---inplace
+|   |       |   |   |   |   +---isocintrin
+|   |       |   |   |   |   +---kind
+|   |       |   |   |   |   +---mixed
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   +---gh25337
+|   |       |   |   |   |   |   \---gh26920
+|   |       |   |   |   |   +---negative_bounds
+|   |       |   |   |   |   +---parameter
+|   |       |   |   |   |   +---quoted_character
+|   |       |   |   |   |   +---regression
+|   |       |   |   |   |   +---return_character
+|   |       |   |   |   |   +---return_complex
+|   |       |   |   |   |   +---return_integer
+|   |       |   |   |   |   +---return_logical
+|   |       |   |   |   |   +---return_real
+|   |       |   |   |   |   +---routines
+|   |       |   |   |   |   +---size
+|   |       |   |   |   |   +---string
+|   |       |   |   |   |   \---value_attrspec
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_backends
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---fft
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---lib
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---linalg
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---ma
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---matrixlib
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---polynomial
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---random
+|   |       |   |   +---lib
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_examples
+|   |       |   |   |   +---cffi
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---cython
+|   |       |   |   |   \---numba
+|   |       |   |   |       \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---rec
+|   |       |   |   \---__pycache__
+|   |       |   +---strings
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_private
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   \---__pycache__
+|   |       |   +---typing
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   |   +---fail
+|   |       |   |   |   |   +---misc
+|   |       |   |   |   |   +---pass
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---reveal
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_core
+|   |       |   |   +---include
+|   |       |   |   |   \---numpy
+|   |       |   |   |       \---random
+|   |       |   |   +---lib
+|   |       |   |   |   \---pkgconfig
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   +---examples
+|   |       |   |   |   |   +---cython
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---limited_api
+|   |       |   |   |   |       \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_pyinstaller
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_typing
+|   |       |   |   \---__pycache__
+|   |       |   +---_utils
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---numpy-2.5.4.dist-info
+|   |       |   \---licenses
+|   |       |       \---numpy
+|   |       |           +---fft
+|   |       |           |   \---pocketfft
+|   |       |           +---linalg
+|   |       |           |   \---lapack_lite
+|   |       |           +---ma
+|   |       |           +---random
+|   |       |           |   \---src
+|   |       |           |       +---distributions
+|   |       |           |       +---mt19937
+|   |       |           |       +---pcg64
+|   |       |           |       +---philox
+|   |       |           |       +---sfc64
+|   |       |           |       \---splitmix64
+|   |       |           \---_core
+|   |       |               +---include
+|   |       |               |   \---numpy
+|   |       |               |       \---libdivide
+|   |       |               \---src
+|   |       |                   +---common
+|   |       |                   |   \---pythoncapi-compat
+|   |       |                   +---highway
+|   |       |                   +---multiarray
+|   |       |                   +---npysort
+|   |       |                   |   \---x86-simd-sort
+|   |       |                   \---umath
+|   |       |                       \---svml
+|   |       +---numpy.libs
+|   |       +---nvidia_ml_py-13.615.71.dist-info
+|   |       +---opencv_python-5.1.0.95.dist-info
+|   |       +---packaging
+|   |       |   +---licenses
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---packaging-26.3.dist-info
+|   |       |   \---licenses
+|   |       +---PIL
+|   |       |   \---__pycache__
+|   |       +---pillow-13.0.0.dist-info
+|   |       |   +---licenses
+|   |       |   \---sboms
+|   |       +---pip
+|   |       |   +---_internal
+|   |       |   |   +---build_env
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---cli
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---commands
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---distributions
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---exceptions
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---index
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---locations
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---metadata
+|   |       |   |   |   +---importlib
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---models
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---network
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---operations
+|   |       |   |   |   +---build
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---install
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---req
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---resolution
+|   |       |   |   |   +---legacy
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---resolvelib
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---utils
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---vcs
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_vendor
+|   |       |   |   +---cachecontrol
+|   |       |   |   |   +---caches
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---certifi
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---distlib
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---distro
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---idna
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---msgpack
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---packaging
+|   |       |   |   |   +---licenses
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pkg_resources
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---platformdirs
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pygments
+|   |       |   |   |   +---filters
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---formatters
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---lexers
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---styles
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pyproject_hooks
+|   |       |   |   |   +---_in_process
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---requests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---resolvelib
+|   |       |   |   |   +---resolvers
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---rich
+|   |       |   |   |   +---_unicode_data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tomli
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tomli_w
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---truststore
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---urllib3
+|   |       |   |   |   +---contrib
+|   |       |   |   |   |   +---emscripten
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---http2
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---util
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---pip-26.3.dist-info
+|   |       |   \---licenses
+|   |       |       \---src
+|   |       |           \---pip
+|   |       |               \---_vendor
+|   |       |                   +---cachecontrol
+|   |       |                   +---certifi
+|   |       |                   +---distlib
+|   |       |                   +---distro
+|   |       |                   +---idna
+|   |       |                   +---msgpack
+|   |       |                   +---packaging
+|   |       |                   +---pkg_resources
+|   |       |                   +---platformdirs
+|   |       |                   +---pygments
+|   |       |                   +---pyproject_hooks
+|   |       |                   +---requests
+|   |       |                   +---resolvelib
+|   |       |                   +---rich
+|   |       |                   +---tomli
+|   |       |                   +---tomli_w
+|   |       |                   +---truststore
+|   |       |                   \---urllib3
+|   |       +---pkg_resources
+|   |       |   +---tests
+|   |       |   |   +---data
+|   |       |   |   |   +---my-test-package-source
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---my-test-package-zip
+|   |       |   |   |   +---my-test-package_unpacked-egg
+|   |       |   |   |   |   \---my_test_package-1.0-py3.7.egg
+|   |       |   |   |   |       \---EGG-INFO
+|   |       |   |   |   \---my-test-package_zipped-egg
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---polars
+|   |       |   +---catalog
+|   |       |   |   +---unity
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---convert
+|   |       |   |   \---__pycache__
+|   |       |   +---dataframe
+|   |       |   |   \---__pycache__
+|   |       |   +---datatypes
+|   |       |   |   \---__pycache__
+|   |       |   +---datatype_expr
+|   |       |   |   \---__pycache__
+|   |       |   +---expr
+|   |       |   |   \---__pycache__
+|   |       |   +---functions
+|   |       |   |   +---aggregation
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---range
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---interchange
+|   |       |   |   \---__pycache__
+|   |       |   +---io
+|   |       |   |   +---cloud
+|   |       |   |   |   +---credential_provider
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---csv
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---database
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---delta
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---external_reader
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---iceberg
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---ipc
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---json
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---lance
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---parquet
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pyarrow_dataset
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---scan_options
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---spreadsheet
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---lazyframe
+|   |       |   |   +---resolver
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---meta
+|   |       |   |   \---__pycache__
+|   |       |   +---ml
+|   |       |   |   \---__pycache__
+|   |       |   +---series
+|   |       |   |   \---__pycache__
+|   |       |   +---sql
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   +---asserts
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---parametric
+|   |       |   |   |   +---strategies
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_utils
+|   |       |   |   +---construction
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---parse
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---polars-2.1.0.dist-info
+|   |       |   \---licenses
+|   |       +---polars_runtime_32-2.1.0.dist-info
+|   |       |   +---licenses
+|   |       |   \---sboms
+|   |       +---psutil
+|   |       |   \---__pycache__
+|   |       +---psutil-7.2.2.dist-info
+|   |       +---pycparser
+|   |       |   \---__pycache__
+|   |       +---pycparser-3.12.dist-info
+|   |       |   \---licenses
+|   |       +---pyparsing
+|   |       |   +---ai
+|   |       |   |   +---show_best_practices
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---diagram
+|   |       |   |   \---__pycache__
+|   |       |   +---tools
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---pyparsing-3.3.3.dist-info
+|   |       |   \---licenses
+|   |       +---python_dateutil-4.0.0.dist-info
+|   |       |   \---licenses
+|   |       +---requests
+|   |       |   \---__pycache__
+|   |       +---requests-2.34.2.dist-info
+|   |       |   \---licenses
+|   |       +---scipy
+|   |       |   +---cluster
+|   |       |   |   +---hierarchy
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---vq
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---constants
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---datasets
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---differentiate
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---fft
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_duccfft
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---fftpack
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---integrate
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_ivp
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_rules
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---interpolate
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---io
+|   |       |   |   +---arff
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---matlab
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_fast_matrix_market
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_harwell_boeing
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---linalg
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   +---_cython_examples
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---misc
+|   |       |   |   \---__pycache__
+|   |       |   +---ndimage
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---odr
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---optimize
+|   |       |   |   +---cython_optimize
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   +---_cython_examples
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_highspy
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_lsq
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_shgo_lib
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_trlib
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_trustregion_constr
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---signal
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---windows
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---sparse
+|   |       |   |   +---csgraph
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---linalg
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_dsolve
+|   |       |   |   |   |   +---tests
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_eigen
+|   |       |   |   |   |   +---arpack
+|   |       |   |   |   |   |   +---tests
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---lobpcg
+|   |       |   |   |   |   |   +---tests
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---tests
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_isolve
+|   |       |   |   |   |   +---tests
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---spatial
+|   |       |   |   +---qhull_src
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---transform
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---special
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_cython_examples
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_precompute
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---stats
+|   |       |   |   +---tests
+|   |       |   |   |   +---data
+|   |       |   |   |   |   +---levy_stable
+|   |       |   |   |   |   +---nist_anova
+|   |       |   |   |   |   +---nist_linregress
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---test_generation
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_levy_stable
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_rcont
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_unuran
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_external
+|   |       |   |   +---array_api_compat
+|   |       |   |   |   +---common
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---cupy
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---dask
+|   |       |   |   |   |   +---array
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---numpy
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---torch
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---array_api_extra
+|   |       |   |   |   +---_lib
+|   |       |   |   |   |   +---_utils
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---cobyqa
+|   |       |   |   |   +---subsolvers
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---utils
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---packaging_version
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pyprima
+|   |       |   |   |   +---cobyla
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---common
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_lib
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_uarray
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---scipy-1.18.1.dist-info
+|   |       +---scipy.libs
+|   |       +---setuptools
+|   |       |   +---command
+|   |       |   |   \---__pycache__
+|   |       |   +---compat
+|   |       |   |   \---__pycache__
+|   |       |   +---config
+|   |       |   |   +---_validate_pyproject
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tests
+|   |       |   |   +---compat
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---config
+|   |       |   |   |   +---downloads
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---indexes
+|   |       |   |   |   \---test_links_priority
+|   |       |   |   |       \---simple
+|   |       |   |   |           \---foobar
+|   |       |   |   +---integration
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_distutils
+|   |       |   |   +---command
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---compat
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---compilers
+|   |       |   |   |   \---C
+|   |       |   |   |       +---tests
+|   |       |   |   |       |   \---__pycache__
+|   |       |   |   |       \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   +---compat
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_vendor
+|   |       |   |   +---autocommand
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---autocommand-2.2.2.dist-info
+|   |       |   |   +---backports
+|   |       |   |   |   +---tarfile
+|   |       |   |   |   |   +---compat
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---backports.tarfile-1.2.0.dist-info
+|   |       |   |   +---importlib_metadata
+|   |       |   |   |   +---compat
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---importlib_metadata-8.0.0.dist-info
+|   |       |   |   +---inflect
+|   |       |   |   |   +---compat
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---inflect-7.3.1.dist-info
+|   |       |   |   +---jaraco
+|   |       |   |   |   +---collections
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---functools
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---text
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---jaraco.collections-5.1.0.dist-info
+|   |       |   |   +---jaraco.context-5.3.0.dist-info
+|   |       |   |   +---jaraco.functools-4.0.1.dist-info
+|   |       |   |   +---jaraco.text-3.12.1.dist-info
+|   |       |   |   +---more_itertools
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---more_itertools-10.3.0.dist-info
+|   |       |   |   +---packaging
+|   |       |   |   |   +---licenses
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---packaging-24.2.dist-info
+|   |       |   |   +---platformdirs
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---platformdirs-4.2.2.dist-info
+|   |       |   |   |   \---licenses
+|   |       |   |   +---tomli
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tomli-2.0.1.dist-info
+|   |       |   |   +---typeguard
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---typeguard-4.3.0.dist-info
+|   |       |   |   +---typing_extensions-4.12.2.dist-info
+|   |       |   |   +---wheel
+|   |       |   |   |   +---cli
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---vendored
+|   |       |   |   |   |   +---packaging
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---wheel-0.45.1.dist-info
+|   |       |   |   +---zipp
+|   |       |   |   |   +---compat
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---zipp-3.19.2.dist-info
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---setuptools-78.1.0.dist-info
+|   |       |   \---licenses
+|   |       +---sounddevice-0.5.6.dist-info
+|   |       |   \---licenses
+|   |       +---sympy
+|   |       |   +---algebras
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---assumptions
+|   |       |   |   +---handlers
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---predicates
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---relation
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---benchmarks
+|   |       |   |   \---__pycache__
+|   |       |   +---calculus
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---categories
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---codegen
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---combinatorics
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---concrete
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---core
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---crypto
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---diffgeom
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---discrete
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---external
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---functions
+|   |       |   |   +---combinatorial
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---elementary
+|   |       |   |   |   +---benchmarks
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---special
+|   |       |   |   |   +---benchmarks
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---geometry
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---holonomic
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---integrals
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---interactive
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---liealgebras
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---logic
+|   |       |   |   +---algorithms
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---utilities
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---matrices
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---expressions
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---multipledispatch
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---ntheory
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---parsing
+|   |       |   |   +---autolev
+|   |       |   |   |   +---test-examples
+|   |       |   |   |   |   +---pydy-example-repo
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_antlr
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---c
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---fortran
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---latex
+|   |       |   |   |   +---lark
+|   |       |   |   |   |   +---grammar
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_antlr
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---physics
+|   |       |   |   +---biomechanics
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---continuum_mechanics
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---control
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---hep
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---mechanics
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---optics
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantum
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---units
+|   |       |   |   |   +---definitions
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---systems
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---vector
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---plotting
+|   |       |   |   +---backends
+|   |       |   |   |   +---matplotlibbackend
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---textbackend
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---intervalmath
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pygletplot
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---polys
+|   |       |   |   +---agca
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---domains
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---matrices
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---numberfields
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---printing
+|   |       |   |   +---pretty
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---sandbox
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---series
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---sets
+|   |       |   |   +---handlers
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---simplify
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---solvers
+|   |       |   |   +---benchmarks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---diophantine
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---ode
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---stats
+|   |       |   |   +---sampling
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---strategies
+|   |       |   |   +---branch
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tensor
+|   |       |   |   +---array
+|   |       |   |   |   +---expressions
+|   |       |   |   |   |   +---tests
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---unify
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---utilities
+|   |       |   |   +---mathml
+|   |       |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_compilation
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---vector
+|   |       |   |   +---tests
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---sympy-1.14.0.dist-info
+|   |       |   \---licenses
+|   |       +---thop
+|   |       |   +---vision
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---torch
+|   |       |   +---accelerator
+|   |       |   |   \---__pycache__
+|   |       |   +---amp
+|   |       |   |   \---__pycache__
+|   |       |   +---ao
+|   |       |   |   +---nn
+|   |       |   |   |   +---intrinsic
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---qat
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---quantized
+|   |       |   |   |   |   |   +---dynamic
+|   |       |   |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---qat
+|   |       |   |   |   |   +---dynamic
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---quantizable
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---quantized
+|   |       |   |   |   |   +---dynamic
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---reference
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sparse
+|   |       |   |   |   |   +---quantized
+|   |       |   |   |   |   |   +---dynamic
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---ns
+|   |       |   |   |   +---fx
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pruning
+|   |       |   |   |   +---scheduler
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sparsifier
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_experimental
+|   |       |   |   |   |   +---activation_sparsifier
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---data_scheduler
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---data_sparsifier
+|   |       |   |   |   |   |   +---lightning
+|   |       |   |   |   |   |   |   +---callbacks
+|   |       |   |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---pruner
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantization
+|   |       |   |   |   +---backend_config
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---fx
+|   |       |   |   |   |   +---_model_report
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---autograd
+|   |       |   |   +---_functions
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---backends
+|   |       |   |   +---cpu
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---cuda
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---cudnn
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---cusparselt
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---kleidiai
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---mha
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---miopen
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---mkl
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---mkldnn
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---mps
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---nnpack
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---openmp
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---opt_einsum
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantized
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---xeon
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---xnnpack
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_coreml
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_nnapi
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---bin
+|   |       |   +---compiler
+|   |       |   |   \---__pycache__
+|   |       |   +---contrib
+|   |       |   |   \---__pycache__
+|   |       |   +---cpu
+|   |       |   |   +---amp
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---csrc
+|   |       |   |   \---inductor
+|   |       |   |       \---aoti_runtime
+|   |       |   +---cuda
+|   |       |   |   +---amp
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---distributed
+|   |       |   |   +---algorithms
+|   |       |   |   |   +---ddp_comm_hooks
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---model_averaging
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_checkpoint
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_comm_hooks
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_optimizer_overlap
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_quantization
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---autograd
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---checkpoint
+|   |       |   |   |   +---_experimental
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---debug
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---elastic
+|   |       |   |   |   +---agent
+|   |       |   |   |   |   +---server
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---events
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---metrics
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---multiprocessing
+|   |       |   |   |   |   +---errors
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---subprocess_handler
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---rendezvous
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---timer
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---utils
+|   |       |   |   |   |   +---data
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---flight_recorder
+|   |       |   |   |   +---components
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---fsdp
+|   |       |   |   |   +---_fully_shard
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---launcher
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---nn
+|   |       |   |   |   +---api
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---jit
+|   |       |   |   |   |   +---templates
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---optim
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pipelining
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---rpc
+|   |       |   |   |   +---_testing
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tensor
+|   |       |   |   |   +---debug
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---experimental
+|   |       |   |   |   |   +---_context_parallel
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---parallel
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_ops
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_composable
+|   |       |   |   |   +---fsdp
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_local_tensor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_ops
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_pycute
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_shard
+|   |       |   |   |   +---checkpoint
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sharded_optim
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sharded_tensor
+|   |       |   |   |   |   +---_ops
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sharding_plan
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sharding_spec
+|   |       |   |   |   |   +---chunk_sharding_spec_ops
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_sharded_tensor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_sharding_spec
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_symmetric_memory
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_tensor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_tools
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---distributions
+|   |       |   |   \---__pycache__
+|   |       |   +---export
+|   |       |   |   +---experimental
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---passes
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pt2_archive
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---fft
+|   |       |   |   \---__pycache__
+|   |       |   +---func
+|   |       |   |   \---__pycache__
+|   |       |   +---futures
+|   |       |   |   \---__pycache__
+|   |       |   +---fx
+|   |       |   |   +---experimental
+|   |       |   |   |   +---migrate_gradual_types
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---unification
+|   |       |   |   |   |   +---multipledispatch
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---passes
+|   |       |   |   |   +---backends
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---dialect
+|   |       |   |   |   |   +---common
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---infra
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---utils
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---include
+|   |       |   |   +---ATen
+|   |       |   |   |   +---core
+|   |       |   |   |   |   +---boxing
+|   |       |   |   |   |   |   \---impl
+|   |       |   |   |   |   +---dispatch
+|   |       |   |   |   |   \---op_registration
+|   |       |   |   |   +---cpu
+|   |       |   |   |   |   \---vec
+|   |       |   |   |   |       +---sve
+|   |       |   |   |   |       +---vec128
+|   |       |   |   |   |       +---vec256
+|   |       |   |   |   |       |   +---vsx
+|   |       |   |   |   |       |   \---zarch
+|   |       |   |   |   |       \---vec512
+|   |       |   |   |   +---cuda
+|   |       |   |   |   |   +---detail
+|   |       |   |   |   |   \---tunable
+|   |       |   |   |   +---cudnn
+|   |       |   |   |   +---detail
+|   |       |   |   |   +---functorch
+|   |       |   |   |   +---hip
+|   |       |   |   |   |   \---impl
+|   |       |   |   |   +---metal
+|   |       |   |   |   +---miopen
+|   |       |   |   |   +---mps
+|   |       |   |   |   +---native
+|   |       |   |   |   |   +---ao_sparse
+|   |       |   |   |   |   |   \---quantized
+|   |       |   |   |   |   |       \---cpu
+|   |       |   |   |   |   +---cpu
+|   |       |   |   |   |   +---cuda
+|   |       |   |   |   |   +---hip
+|   |       |   |   |   |   |   \---bgemm_kernels
+|   |       |   |   |   |   +---kleidiai
+|   |       |   |   |   |   +---mkldnn
+|   |       |   |   |   |   |   \---xpu
+|   |       |   |   |   |   |       \---detail
+|   |       |   |   |   |   +---mps
+|   |       |   |   |   |   |   +---kernels
+|   |       |   |   |   |   |   \---operations
+|   |       |   |   |   |   +---mtia
+|   |       |   |   |   |   +---nested
+|   |       |   |   |   |   +---quantized
+|   |       |   |   |   |   |   +---cpu
+|   |       |   |   |   |   |   \---cudnn
+|   |       |   |   |   |   +---transformers
+|   |       |   |   |   |   |   +---cuda
+|   |       |   |   |   |   |   |   +---flash_attn
+|   |       |   |   |   |   |   |   \---mem_eff_attention
+|   |       |   |   |   |   |   |       +---epilogue
+|   |       |   |   |   |   |   |       +---gemm
+|   |       |   |   |   |   |   |       +---iterators
+|   |       |   |   |   |   |   |       +---kernels
+|   |       |   |   |   |   |   |       \---transform
+|   |       |   |   |   |   |   +---hip
+|   |       |   |   |   |   |   |   \---flash_attn
+|   |       |   |   |   |   |   |       \---ck
+|   |       |   |   |   |   |   \---xpu
+|   |       |   |   |   |   \---utils
+|   |       |   |   |   +---ops
+|   |       |   |   |   +---quantized
+|   |       |   |   |   \---xpu
+|   |       |   |   |       \---detail
+|   |       |   |   +---c10
+|   |       |   |   |   +---core
+|   |       |   |   |   |   \---impl
+|   |       |   |   |   +---cuda
+|   |       |   |   |   |   \---impl
+|   |       |   |   |   +---macros
+|   |       |   |   |   +---metal
+|   |       |   |   |   +---mobile
+|   |       |   |   |   +---test
+|   |       |   |   |   |   \---util
+|   |       |   |   |   +---util
+|   |       |   |   |   \---xpu
+|   |       |   |   |       +---impl
+|   |       |   |   |       \---test
+|   |       |   |   |           \---impl
+|   |       |   |   +---caffe2
+|   |       |   |   |   +---core
+|   |       |   |   |   +---perfkernels
+|   |       |   |   |   +---serialize
+|   |       |   |   |   \---utils
+|   |       |   |   |       \---threadpool
+|   |       |   |   +---fmt
+|   |       |   |   +---fp16
+|   |       |   |   +---google
+|   |       |   |   |   \---protobuf
+|   |       |   |   |       +---compiler
+|   |       |   |   |       |   +---cpp
+|   |       |   |   |       |   +---csharp
+|   |       |   |   |       |   +---java
+|   |       |   |   |       |   +---js
+|   |       |   |   |       |   +---objectivec
+|   |       |   |   |       |   +---php
+|   |       |   |   |       |   +---python
+|   |       |   |   |       |   \---ruby
+|   |       |   |   |       +---io
+|   |       |   |   |       +---stubs
+|   |       |   |   |       \---util
+|   |       |   |   +---kineto
+|   |       |   |   +---legacy
+|   |       |   |   +---mimalloc-2.2
+|   |       |   |   +---oneapi
+|   |       |   |   |   \---dnnl
+|   |       |   |   +---pybind11
+|   |       |   |   |   +---conduit
+|   |       |   |   |   +---detail
+|   |       |   |   |   +---eigen
+|   |       |   |   |   \---stl
+|   |       |   |   +---THC
+|   |       |   |   \---torch
+|   |       |   |       +---csrc
+|   |       |   |       |   +---acc
+|   |       |   |       |   +---api
+|   |       |   |       |   |   \---include
+|   |       |   |       |   |       \---torch
+|   |       |   |       |   |           +---data
+|   |       |   |       |   |           |   +---dataloader
+|   |       |   |       |   |           |   +---datasets
+|   |       |   |       |   |           |   +---detail
+|   |       |   |       |   |           |   +---samplers
+|   |       |   |       |   |           |   \---transforms
+|   |       |   |       |   |           +---detail
+|   |       |   |       |   |           +---nativert
+|   |       |   |       |   |           +---nn
+|   |       |   |       |   |           |   +---functional
+|   |       |   |       |   |           |   +---modules
+|   |       |   |       |   |           |   |   \---container
+|   |       |   |       |   |           |   +---options
+|   |       |   |       |   |           |   +---parallel
+|   |       |   |       |   |           |   \---utils
+|   |       |   |       |   |           +---optim
+|   |       |   |       |   |           |   \---schedulers
+|   |       |   |       |   |           +---python
+|   |       |   |       |   |           \---serialize
+|   |       |   |       |   +---autograd
+|   |       |   |       |   |   +---functions
+|   |       |   |       |   |   +---generated
+|   |       |   |       |   |   \---utils
+|   |       |   |       |   +---cpu
+|   |       |   |       |   +---cuda
+|   |       |   |       |   +---distributed
+|   |       |   |       |   |   +---autograd
+|   |       |   |       |   |   |   +---context
+|   |       |   |       |   |   |   +---engine
+|   |       |   |       |   |   |   +---functions
+|   |       |   |       |   |   |   \---rpc_messages
+|   |       |   |       |   |   +---c10d
+|   |       |   |       |   |   |   +---control_collectives
+|   |       |   |       |   |   |   +---control_plane
+|   |       |   |       |   |   |   +---cuda
+|   |       |   |       |   |   |   +---quantization
+|   |       |   |       |   |   |   \---symm_mem
+|   |       |   |       |   |   \---rpc
+|   |       |   |       |   |       +---metrics
+|   |       |   |       |   |       +---profiler
+|   |       |   |       |   |       \---testing
+|   |       |   |       |   +---dynamo
+|   |       |   |       |   +---export
+|   |       |   |       |   +---functionalization
+|   |       |   |       |   +---functorch
+|   |       |   |       |   +---fx
+|   |       |   |       |   +---inductor
+|   |       |   |       |   |   +---aoti_eager
+|   |       |   |       |   |   +---aoti_include
+|   |       |   |       |   |   +---aoti_package
+|   |       |   |       |   |   +---aoti_runner
+|   |       |   |       |   |   +---aoti_runtime
+|   |       |   |       |   |   +---aoti_torch
+|   |       |   |       |   |   |   +---c
+|   |       |   |       |   |   |   \---generated
+|   |       |   |       |   |   +---cpp_wrapper
+|   |       |   |       |   |   |   \---device_internal
+|   |       |   |       |   |   \---static_launcher
+|   |       |   |       |   +---instruction_counter
+|   |       |   |       |   +---jit
+|   |       |   |       |   |   +---api
+|   |       |   |       |   |   +---backends
+|   |       |   |       |   |   |   +---coreml
+|   |       |   |       |   |   |   |   +---cpp
+|   |       |   |       |   |   |   |   \---objc
+|   |       |   |       |   |   |   \---xnnpack
+|   |       |   |       |   |   |       +---compiler
+|   |       |   |       |   |   |       +---executor
+|   |       |   |       |   |   |       \---serialization
+|   |       |   |       |   |   +---codegen
+|   |       |   |       |   |   |   +---cuda
+|   |       |   |       |   |   |   +---fuser
+|   |       |   |       |   |   |   |   +---cpu
+|   |       |   |       |   |   |   |   \---cuda
+|   |       |   |       |   |   |   \---onednn
+|   |       |   |       |   |   +---cuda
+|   |       |   |       |   |   +---frontend
+|   |       |   |       |   |   +---ir
+|   |       |   |       |   |   +---mobile
+|   |       |   |       |   |   |   +---compatibility
+|   |       |   |       |   |   |   +---model_tracer
+|   |       |   |       |   |   |   +---nnc
+|   |       |   |       |   |   |   \---train
+|   |       |   |       |   |   |       \---optim
+|   |       |   |       |   |   +---operator_upgraders
+|   |       |   |       |   |   +---passes
+|   |       |   |       |   |   |   +---dbr_quantization
+|   |       |   |       |   |   |   +---onnx
+|   |       |   |       |   |   |   |   \---pattern_conversion
+|   |       |   |       |   |   |   +---quantization
+|   |       |   |       |   |   |   \---utils
+|   |       |   |       |   |   +---python
+|   |       |   |       |   |   +---runtime
+|   |       |   |       |   |   |   +---interpreter
+|   |       |   |       |   |   |   \---static
+|   |       |   |       |   |   +---serialization
+|   |       |   |       |   |   +---tensorexpr
+|   |       |   |       |   |   |   \---operators
+|   |       |   |       |   |   \---testing
+|   |       |   |       |   +---lazy
+|   |       |   |       |   |   +---backend
+|   |       |   |       |   |   +---core
+|   |       |   |       |   |   |   +---internal_ops
+|   |       |   |       |   |   |   \---ops
+|   |       |   |       |   |   +---generated
+|   |       |   |       |   |   +---python
+|   |       |   |       |   |   \---ts_backend
+|   |       |   |       |   |       \---ops
+|   |       |   |       |   +---monitor
+|   |       |   |       |   +---mps
+|   |       |   |       |   +---mtia
+|   |       |   |       |   |   \---profiler
+|   |       |   |       |   +---multiprocessing
+|   |       |   |       |   +---onnx
+|   |       |   |       |   +---profiler
+|   |       |   |       |   |   +---orchestration
+|   |       |   |       |   |   +---python
+|   |       |   |       |   |   +---standalone
+|   |       |   |       |   |   +---stubs
+|   |       |   |       |   |   \---unwind
+|   |       |   |       |   +---stable
+|   |       |   |       |   |   \---c
+|   |       |   |       |   +---tensor
+|   |       |   |       |   +---utils
+|   |       |   |       |   \---xpu
+|   |       |   |       \---headeronly
+|   |       |   |           +---core
+|   |       |   |           +---cpu
+|   |       |   |           |   \---vec
+|   |       |   |           +---macros
+|   |       |   |           \---util
+|   |       |   +---jit
+|   |       |   |   +---mobile
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_passes
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---lib
+|   |       |   |   +---libshm
+|   |       |   |   \---libshm_windows
+|   |       |   +---linalg
+|   |       |   |   \---__pycache__
+|   |       |   +---masked
+|   |       |   |   +---maskedtensor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---monitor
+|   |       |   |   \---__pycache__
+|   |       |   +---mps
+|   |       |   |   \---__pycache__
+|   |       |   +---mtia
+|   |       |   |   \---__pycache__
+|   |       |   +---multiprocessing
+|   |       |   |   \---__pycache__
+|   |       |   +---nativert
+|   |       |   |   +---backends
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---nested
+|   |       |   |   +---_internal
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---nn
+|   |       |   |   +---attention
+|   |       |   |   |   +---experimental
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---backends
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---intrinsic
+|   |       |   |   |   +---modules
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---qat
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---quantized
+|   |       |   |   |   |   +---dynamic
+|   |       |   |   |   |   |   +---modules
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---modules
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---parallel
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---qat
+|   |       |   |   |   +---dynamic
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---modules
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantizable
+|   |       |   |   |   +---modules
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantized
+|   |       |   |   |   +---dynamic
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---modules
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_reference
+|   |       |   |   |   |   +---modules
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---utils
+|   |       |   |   |   +---_expanded_weights
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---numa
+|   |       |   |   \---__pycache__
+|   |       |   +---onnx
+|   |       |   |   +---ops
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_internal
+|   |       |   |   |   +---exporter
+|   |       |   |   |   |   +---_torchlib
+|   |       |   |   |   |   |   +---ops
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---fx
+|   |       |   |   |   |   +---passes
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---torchscript_exporter
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---optim
+|   |       |   |   +---_multi_tensor
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---package
+|   |       |   |   +---analyze
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---profiler
+|   |       |   |   \---__pycache__
+|   |       |   +---quantization
+|   |       |   |   +---fx
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---share
+|   |       |   |   \---cmake
+|   |       |   |       +---ATen
+|   |       |   |       +---Caffe2
+|   |       |   |       |   +---Modules_CUDA_fix
+|   |       |   |       |   |   \---upstream
+|   |       |   |       |   |       \---FindCUDA
+|   |       |   |       |   \---public
+|   |       |   |       \---Torch
+|   |       |   +---signal
+|   |       |   |   +---windows
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---sparse
+|   |       |   |   \---__pycache__
+|   |       |   +---special
+|   |       |   |   \---__pycache__
+|   |       |   +---testing
+|   |       |   |   +---_internal
+|   |       |   |   |   +---codegen
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---data
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---distributed
+|   |       |   |   |   |   +---nn
+|   |       |   |   |   |   |   +---api
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---rpc
+|   |       |   |   |   |   |   +---examples
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   +---jit
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---_shard
+|   |       |   |   |   |   |   +---sharded_tensor
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---_tensor
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---generated
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---opinfo
+|   |       |   |   |   |   +---definitions
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---optests
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---test_module
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---utils
+|   |       |   |   +---backcompat
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---benchmark
+|   |       |   |   |   +---examples
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---op_fuzzers
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---utils
+|   |       |   |   |   |   +---valgrind_wrapper
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---data
+|   |       |   |   |   +---datapipes
+|   |       |   |   |   |   +---dataframe
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---iter
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---map
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   +---utils
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---_utils
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---hipify
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---jit
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---model_dump
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---serialization
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---tensorboard
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---viz
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_strobelight
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_sympy
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---xpu
+|   |       |   |   \---__pycache__
+|   |       |   +---_awaits
+|   |       |   |   \---__pycache__
+|   |       |   +---_C
+|   |       |   |   +---_acc
+|   |       |   |   +---_dynamo
+|   |       |   |   \---_export
+|   |       |   +---_custom_op
+|   |       |   |   \---__pycache__
+|   |       |   +---_C_flatbuffer
+|   |       |   +---_decomp
+|   |       |   |   \---__pycache__
+|   |       |   +---_dispatch
+|   |       |   |   \---__pycache__
+|   |       |   +---_dynamo
+|   |       |   |   +---backends
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---polyfills
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---repro
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---variables
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_export
+|   |       |   |   +---db
+|   |       |   |   |   +---examples
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---passes
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---pass_infra
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---serde
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_functorch
+|   |       |   |   +---_activation_checkpointing
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_activation_offloading
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---_aot_autograd
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_higher_order_ops
+|   |       |   |   \---__pycache__
+|   |       |   +---_inductor
+|   |       |   |   +---analysis
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---autoheuristic
+|   |       |   |   |   +---artifacts
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---codegen
+|   |       |   |   |   +---aoti_runtime
+|   |       |   |   |   +---cuda
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---cutedsl
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---cutlass
+|   |       |   |   |   |   +---lib_extensions
+|   |       |   |   |   |   |   +---cutlass_mock_imports
+|   |       |   |   |   |   |   |   +---cuda
+|   |       |   |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   |   +---pydot
+|   |       |   |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   |   +---scipy
+|   |       |   |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---mtia
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---nv_universal_gemm
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---rocm
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---xpu
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---compile_worker
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---fx_passes
+|   |       |   |   |   +---auto_chunker
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---serialized_patterns
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---kernel
+|   |       |   |   |   +---flex
+|   |       |   |   |   |   +---templates
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---templates
+|   |       |   |   |   +---vendored_templates
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---lookup_table
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---package
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---runtime
+|   |       |   |   |   +---caching
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---template_heuristics
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_lazy
+|   |       |   |   \---__pycache__
+|   |       |   +---_library
+|   |       |   |   \---__pycache__
+|   |       |   +---_logging
+|   |       |   |   \---__pycache__
+|   |       |   +---_numpy
+|   |       |   |   +---testing
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_prims
+|   |       |   |   \---__pycache__
+|   |       |   +---_prims_common
+|   |       |   |   \---__pycache__
+|   |       |   +---_refs
+|   |       |   |   +---linalg
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---nn
+|   |       |   |   |   +---functional
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---special
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_strobelight
+|   |       |   |   \---__pycache__
+|   |       |   +---_subclasses
+|   |       |   |   +---complex_tensor
+|   |       |   |   |   +---_ops
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---_vendor
+|   |       |   |   +---packaging
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---torch-2.11.0+cu128.dist-info
+|   |       +---torchgen
+|   |       |   +---aoti
+|   |       |   |   \---__pycache__
+|   |       |   +---api
+|   |       |   |   +---types
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---dest
+|   |       |   |   \---__pycache__
+|   |       |   +---operator_versions
+|   |       |   |   \---__pycache__
+|   |       |   +---packaged
+|   |       |   |   +---ATen
+|   |       |   |   |   +---native
+|   |       |   |   |   \---templates
+|   |       |   |   \---autograd
+|   |       |   |       +---templates
+|   |       |   |       \---__pycache__
+|   |       |   +---selective_build
+|   |       |   |   \---__pycache__
+|   |       |   +---static_runtime
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---torchvision
+|   |       |   +---datasets
+|   |       |   |   +---samplers
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---io
+|   |       |   |   \---__pycache__
+|   |       |   +---models
+|   |       |   |   +---detection
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---optical_flow
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---quantization
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---segmentation
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---video
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---ops
+|   |       |   |   \---__pycache__
+|   |       |   +---transforms
+|   |       |   |   +---v2
+|   |       |   |   |   +---functional
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---tv_tensors
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---torchvision-0.26.0+cu128.dist-info
+|   |       +---typing_extensions-4.16.0.dist-info
+|   |       |   \---licenses
+|   |       +---tzdata
+|   |       |   +---zoneinfo
+|   |       |   |   +---Africa
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---America
+|   |       |   |   |   +---Argentina
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---Indiana
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---Kentucky
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---North_Dakota
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Antarctica
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Arctic
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Asia
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Atlantic
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Australia
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Brazil
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Canada
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Chile
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Etc
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Europe
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Indian
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Mexico
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---Pacific
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---US
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---tzdata-2026.6.dist-info
+|   |       |   \---licenses
+|   |       |       \---licenses
+|   |       +---ultralytics
+|   |       |   +---assets
+|   |       |   +---cfg
+|   |       |   |   +---datasets
+|   |       |   |   +---models
+|   |       |   |   |   +---11
+|   |       |   |   |   +---12
+|   |       |   |   |   +---26
+|   |       |   |   |   +---rt-detr
+|   |       |   |   |   +---v10
+|   |       |   |   |   +---v3
+|   |       |   |   |   +---v5
+|   |       |   |   |   +---v6
+|   |       |   |   |   +---v8
+|   |       |   |   |   \---v9
+|   |       |   |   +---trackers
+|   |       |   |   \---__pycache__
+|   |       |   +---data
+|   |       |   |   +---scripts
+|   |       |   |   \---__pycache__
+|   |       |   +---engine
+|   |       |   |   \---__pycache__
+|   |       |   +---models
+|   |       |   |   +---fastsam
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---nas
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---rtdetr
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---sam
+|   |       |   |   |   +---modules
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---sam3
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---utils
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---yolo
+|   |       |   |   |   +---classify
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---depth
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---detect
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---obb
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---pose
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---segment
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---semantic
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---world
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   +---yoloe
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---nn
+|   |       |   |   +---backends
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---modules
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---optim
+|   |       |   |   \---__pycache__
+|   |       |   +---solutions
+|   |       |   |   +---templates
+|   |       |   |   \---__pycache__
+|   |       |   +---trackers
+|   |       |   |   +---utils
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---utils
+|   |       |   |   +---callbacks
+|   |       |   |   |   \---__pycache__
+|   |       |   |   +---export
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---ultralytics-8.4.216.dist-info
+|   |       |   \---licenses
+|   |       +---ultralytics_platform
+|   |       |   +---resources
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---ultralytics_platform-0.1.119.dist-info
+|   |       |   \---licenses
+|   |       +---ultralytics_thop-2.2.5.dist-info
+|   |       |   \---licenses
+|   |       +---urllib3
+|   |       |   +---contrib
+|   |       |   |   +---emscripten
+|   |       |   |   |   \---__pycache__
+|   |       |   |   \---__pycache__
+|   |       |   +---http2
+|   |       |   |   \---__pycache__
+|   |       |   +---util
+|   |       |   |   \---__pycache__
+|   |       |   \---__pycache__
+|   |       +---urllib3-2.8.0.dist-info
+|   |       |   \---licenses
+|   |       +---_distutils_hack
+|   |       |   \---__pycache__
+|   |       +---_polars_runtime_32
+|   |       |   \---__pycache__
+|   |       +---_sounddevice_data
+|   |       |   +---portaudio-binaries
+|   |       |   |   \---.github
+|   |       |   |       \---workflows
+|   |       |   \---__pycache__
+|   |       \---__pycache__
+|   +---Scripts
+|   \---share
+|       \---man
+|           \---man1
++---PROJETS
+|   +---archives
+|   +---assets
+|   |   \---3Dmodels
+|   +---captures
+|   |   +---bag
+|   |   +---npx
+|   |   \---txt
+|   +---exports
+|   |   +---blend
+|   |   +---fbx
+|   |   +---glb
+|   |   \---obj
+|   \---scripts
+|       +---models
+|       \---orbbec_core
+|           \---__pycache__
+\---pyorbbecsdk
+    +---.github
+    |   +---ISSUE_TEMPLATE
+    |   \---workflows
+    +---auto_tests
+    +---build
+    |   +---ALL_BUILD.dir
+    |   |   +---Debug
+    |   |   +---MinSizeRel
+    |   |   +---Release
+    |   |   \---RelWithDebInfo
+    |   +---CMakeFiles
+    |   |   +---4.4.4
+    |   |   |   +---CompilerIdC
+    |   |   |   |   +---Debug
+    |   |   |   |   |   \---CompilerIdC.tlog
+    |   |   |   |   \---tmp
+    |   |   |   +---CompilerIdCXX
+    |   |   |   |   +---Debug
+    |   |   |   |   |   \---CompilerIdCXX.tlog
+    |   |   |   |   \---tmp
+    |   |   |   +---VCTargetsPath
+    |   |   |   |   \---x64
+    |   |   |   |       \---Debug
+    |   |   |   |           \---VCTargetsPath.tlog
+    |   |   |   \---x64
+    |   |   |       \---Debug
+    |   |   +---5b18115e0f1408d153c8ac849db38943
+    |   |   \---pkgRedirects
+    |   +---INSTALL.dir
+    |   |   +---Debug
+    |   |   +---MinSizeRel
+    |   |   +---Release
+    |   |   \---RelWithDebInfo
+    |   +---pyorbbecsdk.dir
+    |   |   +---Debug
+    |   |   +---MinSizeRel
+    |   |   +---Release
+    |   |   |   \---pyorbbecsdk.tlog
+    |   |   \---RelWithDebInfo
+    |   +---Release
+    |   +---RUN_TESTS.dir
+    |   |   +---Debug
+    |   |   +---MinSizeRel
+    |   |   +---Release
+    |   |   \---RelWithDebInfo
+    |   +---uninstall.dir
+    |   |   +---Debug
+    |   |   +---MinSizeRel
+    |   |   +---Release
+    |   |   \---RelWithDebInfo
+    |   +---x64
+    |   |   \---Release
+    |   |       +---ALL_BUILD
+    |   |       |   \---ALL_BUILD.tlog
+    |   |       \---ZERO_CHECK
+    |   |           \---ZERO_CHECK.tlog
+    |   \---ZERO_CHECK.dir
+    |       +---Debug
+    |       +---MinSizeRel
+    |       +---Release
+    |       \---RelWithDebInfo
+    +---ci
+    |   +---configs
+    |   \---scripts
+    |       \---stages
+    +---cmake
+    +---config
+    +---docker
+    |   \---build_env
+    +---docs
+    |   +---guide
+    |   +---source
+    |   |   +---1_overview
+    |   |   +---2_installation
+    |   |   +---3_QuickStarts
+    |   |   +---4_Package
+    |   |   +---5_Application_Guide
+    |   |   +---6_API_Reference
+    |   |   \---7_FAQ
+    |   +---video
+    |   +---_images
+    |   +---_modules
+    |   +---_sources
+    |   |   \---source
+    |   |       +---1_overview
+    |   |       +---2_installation
+    |   |       +---3_QuickStarts
+    |   |       +---4_Package
+    |   |       +---5_Application_Guide
+    |   |       +---6_API_Reference
+    |   |       \---7_FAQ
+    |   \---_static
+    |       +---css
+    |       |   \---fonts
+    |       +---fonts
+    |       |   +---Lato
+    |       |   \---RobotoSlab
+    |       \---js
+    +---examples
+    |   +---advanced
+    |   +---applications
+    |   |   \---object_detection
+    |   |       \---models
+    |   +---beginner
+    |   \---lidar_examples
+    +---extensions
+    |   +---depthengine
+    |   +---filters
+    |   +---firmwareupdater
+    |   \---frameprocessor
+    +---Log
+    +---scripts
+    |   +---build_whl
+    |   +---build_whl_docker
+    |   +---create_docker_build_env
+    |   \---env_setup
+    +---sdk
+    |   +---include
+    |   |   \---libobsensor
+    |   |       +---h
+    |   |       \---hpp
+    |   +---lib
+    |   |   +---arm64
+    |   |   |   \---extensions
+    |   |   |       +---depthengine
+    |   |   |       +---filters
+    |   |   |       |   \---enhanced_depth_filter
+    |   |   |       +---firmwareupdater
+    |   |   |       \---frameprocessor
+    |   |   +---linux_x64
+    |   |   |   \---extensions
+    |   |   |       +---depthengine
+    |   |   |       +---filters
+    |   |   |       +---firmwareupdater
+    |   |   |       \---frameprocessor
+    |   |   +---macOS
+    |   |   |   \---extensions
+    |   |   |       +---filters
+    |   |   |       +---firmwareupdater
+    |   |   |       \---frameprocessor
+    |   |   \---win_x64
+    |   |       \---extensions
+    |   |           +---depthengine
+    |   |           +---filters
+    |   |           +---firmwareupdater
+    |   |           \---frameprocessor
+    |   \---licenses
+    |       +---cmrc
+    |       +---dylib
+    |       +---googletest
+    |       +---jsoncpp
+    |       +---libjpeg
+    |       +---libusb
+    |       +---libuvc
+    |       +---libyuv
+    |       +---live555
+    |       +---mdns
+    |       +---rosbag
+    |       +---spdlog
+    |       \---tinyxml2
+    +---src
+    |   \---pyorbbecsdk
+    +---stubs
+    \---test
