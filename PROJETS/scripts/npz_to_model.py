@@ -162,6 +162,18 @@ def main():
     Rroot = rest_rot["Hips"]
     loc = np.array([(to_arm(p) - head_arm("Hips")) @ Rroot for p in p_world])
 
+    # contraintes d'os (IK, copie de rotation...) : elles corrigeraient la pose calculée ; on les désactive (non destructif : « mute »)
+    n_con = 0
+    for pb in arm.pose.bones:
+        for c in pb.constraints:
+            try:
+                c.mute = True
+            except Exception:
+                c.influence = 0.0
+            n_con += 1
+    if n_con:
+        print(f"{n_con} contrainte(s) d'os désactivée(s) (IK / copie de rotation...) : le mouvement pilote directement les os")
+
     # animation : on remplace toute animation existante du modèle
     arm.animation_data_clear()
     scene.render.fps = int(round(fps))
@@ -183,7 +195,7 @@ def main():
 
     # contrôle 1 : Blender rejoue-t-il la pose calculée ? (directions des os en repère monde)
     fk = rm.model_fk_dirs(res, ends_arm, rest_rot)
-    worst = 0.0
+    worst, worst_at = 0.0, None
     for fr in sorted({0, T // 3, 2 * T // 3, T - 1}):
         scene.frame_set(fr + 1)
         bpy.context.view_layer.update()
@@ -194,8 +206,15 @@ def main():
             tl = np.array(arm.pose.bones[bn].head if kind == "head" else pbn.tail)
             d = Wrot @ (tl - h); d /= np.linalg.norm(d)
             e = Wrot @ fk[n][fr]
-            worst = max(worst, np.degrees(np.arccos(np.clip(d @ e, -1, 1))))
-    print(f"VERIF Blender vs numpy : écart max {worst:.2f}° -> {'OK' if worst < 0.5 else 'ÉCART ANORMAL (conventions Blender à revoir)'}")
+            dev = np.degrees(np.arccos(np.clip(d @ e, -1, 1)))
+            if dev > worst:
+                worst, worst_at = dev, (prof[n][0], fr + 1)
+    print(f"VERIF Blender vs numpy : écart max {worst:.2f}° -> {'OK' if worst < 0.5 else 'ÉCART ANORMAL (conventions Blender à revoir)'}"
+          + ("" if worst < 0.5 else f" | pire os : {worst_at[0]} (trame {worst_at[1]})"))
+    if worst >= 0.5:
+        ok_bones = [prof[n][0] for n in present]
+        print("  os pilotés avec contraintes restantes :", [b for b in ok_bones if len(arm.pose.bones[b].constraints)] or "aucune",
+              "| mode de pose :", getattr(arm.data, "pose_position", "?"))
     # contrôle 2 : fidélité au danseur (directions cibles)
     ang = lambda x, y: np.degrees(np.arccos(np.clip(np.sum(x * y, -1), -1, 1)))
     e = np.concatenate([ang(fk[n] @ Wrot.T, res["dirs"][n]) for n in rm.LIMB_CHECK if n in fk])      # fk est dans l'espace armature : -> monde

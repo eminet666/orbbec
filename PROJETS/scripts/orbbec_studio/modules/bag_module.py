@@ -6,19 +6,15 @@ import tkinter as tk
 from ..bag_info import inspect_bag_metadata
 from ..module import Module
 from ..paths import DIR_CAPTURES_BAG, find_latest_file
-from ..theme import BTN_BLUE, C_BG_SUBCARD, make_card, make_label
+from ..theme import BTN_BLUE, C_BG_SUBCARD, make_card
 from ..widgets import FilePicker, require_file
-
-HELP = ("Le lecteur s'ouvre dans sa propre fenêtre.  Espace : lecture/pause   ←/→ : trame (Maj ±10)   "
-        "Home : début   l : boucle   [ ] : IN / OUT   e : export   q : quitter.\n"
-        "À la fermeture, le nouveau fichier *_trim_*.bag éventuel devient le .bag actif.")
 
 
 class BagModule(Module):
     title = "1. Captures (.bag)"
 
     def build(self, parent):
-        card = make_card(parent, "Fichier .bag actif (partagé avec 2. Data)", DIR_CAPTURES_BAG, padx=10, pady=(10, 6))
+        card = make_card(parent, "Fichier .bag", DIR_CAPTURES_BAG, padx=10, pady=(10, 6))
         self.var_info = tk.StringVar(value="Aucun fichier .bag sélectionné")
         self.picker = FilePicker(card, self.ctx, "bag", DIR_CAPTURES_BAG, "*.bag",
                                  filetypes=[("ROSBAG Orbbec", "*.bag"), ("Tous", "*.*")],
@@ -30,8 +26,6 @@ class BagModule(Module):
         tk.Label(info, textvariable=self.var_info, bg=C_BG_SUBCARD, fg="#38bdf8",
                  font=("Consolas", 9, "bold")).pack(anchor="w")
 
-        tip = make_card(parent, "Lecteur & repérage IN / OUT", "orbbec_play_bag.py", padx=10, pady=6)
-        make_label(tip, HELP, dim=True, justify=tk.LEFT, wraplength=1000).pack(anchor="w")
         self._update_info(self.ctx.get("bag"))
 
     def on_show(self):

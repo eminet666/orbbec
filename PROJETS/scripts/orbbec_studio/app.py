@@ -3,9 +3,9 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from .context import Context
-from .paths import PROJETS_DIR, ensure_project_folders
+from .paths import ensure_project_folders
 from .runner import ScriptRunner
-from .theme import (BTN_RED, C_BG_CARD, C_BG_MAIN, C_TEXT, C_TEXT_DIM, StudioButton, setup_styles)
+from .theme import BTN_RED, C_BG_CARD, C_BG_MAIN, C_TEXT, C_TEXT_DIM, StudioButton, setup_styles
 
 
 class StudioApp(tk.Tk):
@@ -56,15 +56,12 @@ class StudioApp(tk.Tk):
         left.pack(side=tk.LEFT)
         tk.Label(left, text="ORBBEC STUDIO — FEMTO BOLT", bg=C_BG_CARD, fg=C_TEXT,
                  font=("Segoe UI", 13, "bold")).pack(anchor="w")
-        tk.Label(left, text=f"Répertoire projet : {PROJETS_DIR}", bg=C_BG_CARD, fg=C_TEXT_DIM,
-                 font=("Consolas", 8)).pack(anchor="w")
         right = tk.Frame(header, bg=C_BG_CARD)
         right.pack(side=tk.RIGHT)
         self.lbl_status = tk.Label(right, textvariable=self.var_status, bg="#1e293b", fg="#34d399",
                                    padx=12, pady=5, font=("Segoe UI", 9, "bold"))
-        self.lbl_status.pack(side=tk.LEFT, padx=(0, 10))
         self.btn_stop = StudioButton(right, "■ Arrêt d'urgence", self._stop, color=BTN_RED, state=tk.DISABLED)
-        self.btn_stop.pack(side=tk.LEFT)
+        self.btn_stop.pack(side=tk.LEFT)       # l'étiquette d'état n'apparaît que pendant un script ou une erreur
 
     def _build_console(self):
         frame = tk.Frame(self, bg=C_BG_CARD, padx=10, pady=8)
@@ -101,6 +98,10 @@ class StudioApp(tk.Tk):
     def _set_status(self, text: str, color: str, stop_enabled: bool):
         self.var_status.set(text)
         self.lbl_status.configure(fg=color)
+        if stop_enabled or color == "#f87171":
+            self.lbl_status.pack(side=tk.LEFT, padx=(0, 10), before=self.btn_stop)
+        else:
+            self.lbl_status.pack_forget()
         self.btn_stop.configure(state=tk.NORMAL if stop_enabled else tk.DISABLED)
 
     def _stop(self):

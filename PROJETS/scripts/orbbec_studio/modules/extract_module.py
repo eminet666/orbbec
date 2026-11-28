@@ -16,7 +16,7 @@ class ExtractModule(Module):
         box = tk.Frame(parent, bg=parent["bg"], padx=10, pady=8)
         box.pack(fill=tk.BOTH, expand=True)
 
-        card = make_card(box, "Fichier .bag actif (partagé avec 1. Captures)", "captures\\bag\\", pady=(0, 6))
+        card = make_card(box, "Fichier .bag", "captures\\bag\\", pady=(0, 6))
         FilePicker(card, self.ctx, "bag", DIR_CAPTURES_BAG, "*.bag",
                    filetypes=[("ROSBAG Orbbec", "*.bag"), ("Tous", "*.*")]).pack(fill=tk.X)
 
