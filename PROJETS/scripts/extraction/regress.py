@@ -9,8 +9,14 @@ regress.py - Non-régression d'extraction/nettoyage. Mesure des indicateurs sur 
 Un fichier *_clean.npz est mesuré tel quel ; un .npz brut est d'abord nettoyé (clean_sequence, réglages par défaut).
 Code de sortie : 0 = OK, 1 = au moins une régression.
 """
+# --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
+import os as _os, sys as _sys
+ROOT_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if ROOT_DIR not in _sys.path:
+    _sys.path.insert(0, ROOT_DIR)
+# ---------------------------------------------------------------------------------------------
 import argparse, json, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# (chemin de la racine ajouté plus haut)
 import numpy as np
 from orbbec_core.npzv2 import SkeletonSequence
 from orbbec_core.clean import clean_sequence

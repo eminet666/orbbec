@@ -5,6 +5,12 @@ check_env.py - Vérifie l'environnement Orbbec Studio (Python 3.12 / Windows).
 Lancer dans le venv activé :   python check_env.py
 Copier-coller toute la sortie dans la conversation en cas de problème.
 """
+# --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
+import os as _os, sys as _sys
+ROOT_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if ROOT_DIR not in _sys.path:
+    _sys.path.insert(0, ROOT_DIR)
+# ---------------------------------------------------------------------------------------------
 import sys, os, glob, platform, importlib
 from importlib import metadata
 
@@ -138,7 +144,7 @@ try:
 except Exception:
     report(OK, "Open3D non installé (optionnel, phase 2)")
 
-here = os.path.dirname(os.path.abspath(__file__))
+here = ROOT_DIR
 sdk_dir = os.path.abspath(os.path.join(here, "..", "..", "pyorbbecsdk"))
 if os.path.isdir(sdk_dir):
     sys.path.insert(0, sdk_dir)

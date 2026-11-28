@@ -4,8 +4,15 @@ selftest.py - Tests automatiques d'orbbec_core, SANS caméra ni modèle (donnée
     python selftest.py                       # tests synthétiques
     python selftest.py chemin\vers\fichier.bag   # + test complet sur un vrai .bag (détecteur factice)
 """
+# --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
+import os as _os, sys as _sys
+ROOT_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if ROOT_DIR not in _sys.path:
+    _sys.path.insert(0, ROOT_DIR)
+_sys.path.insert(0, _os.path.join(ROOT_DIR, "modeles3d"))
+# ---------------------------------------------------------------------------------------------
 import os, sys, tempfile
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# (chemin de la racine ajouté plus haut)
 import numpy as np
 from orbbec_core.floor import (estimate_floor_plane, estimate_ceiling_plane, plausible_floor, plausible_ceiling,
                                camera_to_world, level_plane)

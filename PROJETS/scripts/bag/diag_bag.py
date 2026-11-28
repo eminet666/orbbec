@@ -9,6 +9,12 @@ sur un petit .bag de test. Aucun fichier n'est modifié.
 Usage (venv actif, dossier du script) :
     python diag_bag.py chemin\\vers\\test.bag
 """
+# --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
+import os as _os, sys as _sys
+ROOT_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if ROOT_DIR not in _sys.path:
+    _sys.path.insert(0, ROOT_DIR)
+# ---------------------------------------------------------------------------------------------
 
 import sys
 import time
@@ -21,7 +27,7 @@ sys.stdout.reconfigure(line_buffering=True)
 from sdk_loader import setup_sdk_paths
 
 print("Résolution du SDK (comme l'ancien script) :")
-setup_sdk_paths(__file__, verbose=True)
+setup_sdk_paths(_os.path.join(ROOT_DIR, "diag_bag.py"), verbose=True)
 
 import pyorbbecsdk
 from pyorbbecsdk import Pipeline, PlaybackDevice

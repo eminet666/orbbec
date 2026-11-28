@@ -9,8 +9,14 @@ Affiche : présence dans le temps, fiabilité par partie du corps, stabilité de
 « sauts » anormaux ; et écrit une planche image  <fichier>_rapport.jpg  (images du .bag avec le squelette
 reprojeté, vue de dessus, frise de présence) que vous pouvez m'envoyer pour juger la qualité.
 """
+# --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
+import os as _os, sys as _sys
+ROOT_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if ROOT_DIR not in _sys.path:
+    _sys.path.insert(0, ROOT_DIR)
+# ---------------------------------------------------------------------------------------------
 import argparse, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# (chemin de la racine ajouté plus haut)
 
 import cv2
 import numpy as np

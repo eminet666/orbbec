@@ -85,7 +85,7 @@ def main():
     stem = os.path.splitext(os.path.basename(a["npz"]))[0].replace("_clean", "")
     mstem = os.path.splitext(os.path.basename(a["model"]))[0]
     here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.abspath(a["out"] or os.path.join(here, "..", "exports", "blend", f"{stem}_{mstem}.blend"))
+    out = os.path.abspath(a["out"] or os.path.join(here, "..", "..", "exports", "blend", f"{stem}_{mstem}.blend"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)

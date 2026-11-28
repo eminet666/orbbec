@@ -105,7 +105,7 @@ def mat(name, col):
 def main():
     a = parse()
     stem = os.path.splitext(os.path.basename(a["npz"]))[0].replace("_clean", "")
-    out = a["out"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "exports", "blend", stem + ".blend")
+    out = a["out"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "exports", "blend", stem + ".blend")
     out = os.path.abspath(out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     name = a["name"] or stem
