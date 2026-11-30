@@ -1,0 +1,110 @@
+[11/29 12:20:25.550054][info][18528][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/29 12:20:25.571151][warning][18528][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 4046
+[11/29 12:20:25.571329][warning][18528][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 4049
+[11/29 12:20:25.571404][warning][18528][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: StreamIntrinsicsManager.cpp(289)
+ - msg: Disparity parameter for the input stream profile is not found.
+ - type: INVALID_VALUE
+ - status: 100
+[11/29 12:20:25.573388][warning][18528][PlaybackDeviceParamManager.cpp:24] Playback Device get disparity param failed: Disparity parameter for the input stream profile is not found.
+[11/29 12:20:25.573439][warning][18528][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 1103
+[11/29 12:20:25.573459][warning][18528][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 1043
+[11/29 12:20:25.573476][warning][18528][PlaybackDepthWorkModeManager.cpp:35] Playback Device: Invalid depth work mode data size, expected: 52, actual: 0
+[11/29 12:20:25.619308][info][18528][Pipeline.cpp:54] [CL83464006Y] Pipeline created with device: {name: Femto Bolt, sn: CL83464006Y}, @0x2B9AABAF660
+[11/29 12:20:25.620062][warning][18528][SensorBase.cpp:422] [CL83464006Y] Sensor Color: the current device is a playback device and does not support timestamp anomaly detection
+[11/29 12:20:25.620101][warning][18528][SensorBase.cpp:264] [CL83464006Y] Sensor Color: the current device is a playback device and does not support stream recovery
+[11/29 12:20:25.621168][warning][18528][SensorBase.cpp:422] [CL83464006Y] Sensor Depth: the current device is a playback device and does not support timestamp anomaly detection
+[11/29 12:20:25.621194][warning][18528][SensorBase.cpp:264] [CL83464006Y] Sensor Depth: the current device is a playback device and does not support stream recovery
+[11/29 12:20:25.621237][info][18528][Pipeline.cpp:228] [CL83464006Y] Check and set config done!
+[11/29 12:20:25.621255][info][18528][Pipeline.cpp:266] [CL83464006Y] Try to start streams!
+[11/29 12:20:25.621515][info][18528][VideoSensor.cpp:62] [CL83464006Y] Try to start stream: {type: Color, format: MJPG, width: 1920, height: 1080, fps: 30}
+[11/29 12:20:25.621530][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPED to STARTING@Color
+[11/29 12:20:25.621543][info][18528][VideoSensor.cpp:131] [CL83464006Y] Start backend stream: {type: Color, format: MJPG, width: 1920, height: 1080, fps: 30}
+[11/29 12:20:25.622608][info][18528][VideoSensor.cpp:62] [CL83464006Y] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[11/29 12:20:25.622618][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPED to STARTING@Depth
+[11/29 12:20:25.622625][info][18528][VideoSensor.cpp:131] [CL83464006Y] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[11/29 12:20:25.623143][info][18528][Pipeline.cpp:293] [CL83464006Y] Start streams done!
+[11/29 12:20:25.623148][info][18528][Pipeline.cpp:250] [CL83464006Y] Pipeline start done!
+[11/29 12:20:25.623770][info][10392][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STARTING to STREAMING@Depth
+[11/29 12:20:25.664160][info][11296][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STARTING to STREAMING@Color
+[11/29 12:20:28.872200][warning][18528][Pipeline.cpp:335] [CL83464006Y] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/29 12:20:31.032161][info][18528][Pipeline.cpp:367] [CL83464006Y] Try to stop pipeline!
+[11/29 12:20:31.032225][info][18528][Pipeline.cpp:343] [CL83464006Y] Try to stop streams!
+[11/29 12:20:31.032262][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STREAMING to STOPPING@Depth
+[11/29 12:20:31.032916][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPING to STOPPED@Depth
+[11/29 12:20:31.033766][info][18528][Pipeline.cpp:357] [CL83464006Y] Sensor stream stopped, sensorType=Depth
+[11/29 12:20:31.033787][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STREAMING to STOPPING@Color
+[11/29 12:20:31.034283][info][18528][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPING to STOPPED@Color
+[11/29 12:20:31.035104][info][18528][Pipeline.cpp:357] [CL83464006Y] Sensor stream stopped, sensorType=Color
+[11/29 12:20:31.035114][info][18528][Pipeline.cpp:363] [CL83464006Y] Stop streams done!
+[11/29 12:20:31.035135][info][18528][Pipeline.cpp:393] [CL83464006Y] Stop pipeline done!
+[11/29 12:20:31.164339][info][18528][Pipeline.cpp:65] [CL83464006Y] Pipeline destroyed! @0x2B9AABAF660
+[11/29 12:20:31.164872][info][18528][SensorBase.cpp:61] [CL83464006Y] SensorBase is destroyed
+[11/29 12:20:31.164897][info][18528][SensorBase.cpp:61] [CL83464006Y] SensorBase is destroyed
+[11/29 12:20:31.175152][warning][10792][Pipeline.cpp:335] [CL83464006Y] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**20 logs in 2302ms, last: 12:20:31.032069**]
+[11/29 12:22:07.277540][info][6084][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/29 12:22:07.318579][warning][6084][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 4046
+[11/29 12:22:07.318724][warning][6084][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 4049
+[11/29 12:22:07.318769][warning][6084][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: StreamIntrinsicsManager.cpp(289)
+ - msg: Disparity parameter for the input stream profile is not found.
+ - type: INVALID_VALUE
+ - status: 100
+[11/29 12:22:07.318844][warning][6084][PlaybackDeviceParamManager.cpp:24] Playback Device get disparity param failed: Disparity parameter for the input stream profile is not found.
+[11/29 12:22:07.318866][warning][6084][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 1103
+[11/29 12:22:07.318883][warning][6084][PlaybackDevicePort.cpp:376] Failed to get recorded struct data for property id: 1043
+[11/29 12:22:07.318900][warning][6084][PlaybackDepthWorkModeManager.cpp:35] Playback Device: Invalid depth work mode data size, expected: 52, actual: 0
+[11/29 12:22:07.320827][info][6084][Pipeline.cpp:54] [CL83464006Y] Pipeline created with device: {name: Femto Bolt, sn: CL83464006Y}, @0x1B6BAE2BEA0
+[11/29 12:22:07.320956][warning][6084][SensorBase.cpp:422] [CL83464006Y] Sensor Color: the current device is a playback device and does not support timestamp anomaly detection
+[11/29 12:22:07.321034][warning][6084][SensorBase.cpp:264] [CL83464006Y] Sensor Color: the current device is a playback device and does not support stream recovery
+[11/29 12:22:07.321149][warning][6084][SensorBase.cpp:422] [CL83464006Y] Sensor Depth: the current device is a playback device and does not support timestamp anomaly detection
+[11/29 12:22:07.321171][warning][6084][SensorBase.cpp:264] [CL83464006Y] Sensor Depth: the current device is a playback device and does not support stream recovery
+[11/29 12:22:07.321214][info][6084][Pipeline.cpp:228] [CL83464006Y] Check and set config done!
+[11/29 12:22:07.321232][info][6084][Pipeline.cpp:266] [CL83464006Y] Try to start streams!
+[11/29 12:22:07.321254][info][6084][VideoSensor.cpp:62] [CL83464006Y] Try to start stream: {type: Color, format: MJPG, width: 1920, height: 1080, fps: 30}
+[11/29 12:22:07.321263][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPED to STARTING@Color
+[11/29 12:22:07.321273][info][6084][VideoSensor.cpp:131] [CL83464006Y] Start backend stream: {type: Color, format: MJPG, width: 1920, height: 1080, fps: 30}
+[11/29 12:22:07.321828][info][6084][VideoSensor.cpp:62] [CL83464006Y] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[11/29 12:22:07.321835][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPED to STARTING@Depth
+[11/29 12:22:07.321841][info][6084][VideoSensor.cpp:131] [CL83464006Y] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[11/29 12:22:07.322415][info][6084][Pipeline.cpp:293] [CL83464006Y] Start streams done!
+[11/29 12:22:07.322422][info][6084][Pipeline.cpp:250] [CL83464006Y] Pipeline start done!
+[11/29 12:22:07.324201][info][20428][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STARTING to STREAMING@Color
+[11/29 12:22:07.326464][info][412][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STARTING to STREAMING@Depth
+[11/29 12:22:12.347665][info][20428][VideoSensor.cpp:181] [CL83464006Y] Color backend frame callback, frameRate=30.260801fps
+[11/29 12:22:12.347784][info][3844][SensorBase.cpp:415] [CL83464006Y] Color Streaming... frameRate=30.260801fps
+[11/29 12:22:12.351851][info][412][VideoSensor.cpp:181] [CL83464006Y] Depth backend frame callback, frameRate=30.248756fps
+[11/29 12:22:12.351978][info][3352][SensorBase.cpp:415] [CL83464006Y] Depth Streaming... frameRate=30.248756fps
+[11/29 12:22:14.474433][warning][3352][Pipeline.cpp:324] [CL83464006Y] Output frameset queue is full, drop oldest frameset!
+[11/29 12:22:17.351899][info][20428][VideoSensor.cpp:181] [CL83464006Y] Color backend frame callback, frameRate=30.175858fps
+[11/29 12:22:17.352034][info][3844][SensorBase.cpp:415] [CL83464006Y] Color Streaming... frameRate=30.169830fps
+[11/29 12:22:17.352393][info][412][VideoSensor.cpp:181] [CL83464006Y] Depth backend frame callback, frameRate=30.193962fps
+[11/29 12:22:17.390584][info][3352][SensorBase.cpp:415] [CL83464006Y] Depth Streaming... frameRate=30.170702fps
+[11/29 12:22:17.605287][warning][16028][Pipeline.cpp:324] [CL83464006Y] Output frameset queue is full, drop oldest frameset! [**11 logs in 3130ms, last: 12:22:15.623543**]
+[11/29 12:22:22.365484][info][20428][VideoSensor.cpp:181] [CL83464006Y] Color backend frame callback, frameRate=30.115677fps
+[11/29 12:22:22.365629][info][3844][SensorBase.cpp:415] [CL83464006Y] Color Streaming... frameRate=30.121683fps
+[11/29 12:22:22.368090][info][412][VideoSensor.cpp:181] [CL83464006Y] Depth backend frame callback, frameRate=30.103670fps
+[11/29 12:22:22.399517][info][3352][SensorBase.cpp:415] [CL83464006Y] Depth Streaming... frameRate=30.145739fps
+[11/29 12:22:27.383126][info][20428][VideoSensor.cpp:181] [CL83464006Y] Color backend frame callback, frameRate=30.091669fps
+[11/29 12:22:27.383233][info][3844][SensorBase.cpp:415] [CL83464006Y] Color Streaming... frameRate=30.091669fps
+[11/29 12:22:27.387152][info][412][VideoSensor.cpp:181] [CL83464006Y] Depth backend frame callback, frameRate=30.085674fps
+[11/29 12:22:27.417000][info][3352][SensorBase.cpp:415] [CL83464006Y] Depth Streaming... frameRate=30.091669fps
+[11/29 12:22:32.398207][info][20428][VideoSensor.cpp:181] [CL83464006Y] Color backend frame callback, frameRate=30.109673fps
+[11/29 12:22:32.398329][info][3844][SensorBase.cpp:415] [CL83464006Y] Color Streaming... frameRate=30.109673fps
+[11/29 12:22:32.400526][info][412][VideoSensor.cpp:181] [CL83464006Y] Depth backend frame callback, frameRate=30.121683fps
+[11/29 12:22:32.429965][info][3352][SensorBase.cpp:415] [CL83464006Y] Depth Streaming... frameRate=30.121683fps
+[11/29 12:22:32.775841][warning][6084][Pipeline.cpp:335] [CL83464006Y] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/29 12:22:34.949356][info][6084][Pipeline.cpp:367] [CL83464006Y] Try to stop pipeline!
+[11/29 12:22:34.949388][info][6084][Pipeline.cpp:343] [CL83464006Y] Try to stop streams!
+[11/29 12:22:34.949418][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STREAMING to STOPPING@Depth
+[11/29 12:22:34.949775][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPING to STOPPED@Depth
+[11/29 12:22:34.950156][info][6084][Pipeline.cpp:357] [CL83464006Y] Sensor stream stopped, sensorType=Depth
+[11/29 12:22:34.950177][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STREAMING to STOPPING@Color
+[11/29 12:22:34.950437][info][6084][SensorBase.cpp:224] [CL83464006Y] Stream state changed from STOPPING to STOPPED@Color
+[11/29 12:22:34.950910][info][6084][Pipeline.cpp:357] [CL83464006Y] Sensor stream stopped, sensorType=Color
+[11/29 12:22:34.950918][info][6084][Pipeline.cpp:363] [CL83464006Y] Stop streams done!
+[11/29 12:22:34.950930][info][6084][Pipeline.cpp:393] [CL83464006Y] Stop pipeline done!
+[11/29 12:22:35.898527][warning][7600][Pipeline.cpp:335] [CL83464006Y] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**20 logs in 3122ms, last: 12:22:34.949000**]
+[11/29 12:22:37.658009][info][6084][Pipeline.cpp:65] [CL83464006Y] Pipeline destroyed! @0x1B6BAE2BEA0
+[11/29 12:22:37.659638][info][6084][SensorBase.cpp:61] [CL83464006Y] SensorBase is destroyed
+[11/29 12:22:37.659659][info][6084][SensorBase.cpp:61] [CL83464006Y] SensorBase is destroyed

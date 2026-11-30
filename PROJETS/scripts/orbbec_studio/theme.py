@@ -88,12 +88,18 @@ def setup_styles(root):
         foreground=C_TEXT_DIM,
         padding=[14, 8],
         font=("Segoe UI", 9, "bold"),
-        borderwidth=0,
+        borderwidth=2,
+        bordercolor=C_BG_CARD,
+        lightcolor=C_BG_CARD,
+        darkcolor=C_BG_CARD,
     )
     style.map(
         "TNotebook.Tab",
-        background=[("selected", BTN_BLUE), ("active", C_BG_SUBCARD)],
-        foreground=[("selected", "#ffffff"), ("active", C_TEXT)],
+        background=[("selected", C_BG_SUBCARD), ("active", C_BG_SUBCARD)],
+        foreground=[("selected", "#60a5fa"), ("active", C_TEXT)],
+        lightcolor=[("selected", BTN_BLUE)],     # liseré d'accent en haut de l'onglet actif
+        padding=[("selected", (14, 8))],         # clam impose sinon [4, 4, 4, 2]
+        expand=[("selected", (0, 0, 0, 0))],     # clam impose sinon [2, 2, 2, 0]
     )
 
     style.configure(

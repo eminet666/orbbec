@@ -11,6 +11,7 @@ check_capture.py - Verdict rapide sur une capture : EXPLOITABLE, EXPLOITABLE AVE
 Le but : décider en 5 secondes s'il faut refilmer, au lieu de régler le nettoyage cas par cas.
 Chaque contrôle donne OK / ATTENTION / ÉCHEC, avec la correction à apporter au tournage.
 Code de sortie : 0 = exploitable, 1 = avec réserves, 2 = à refaire.
+Avec --soft-exit : 0 aussi pour « avec réserves » (l'interface enchaîne ainsi vers le nettoyage ; seul « à refaire » arrête).
 """
 # --- ajouté par reorganiser.py : la racine scripts\ (orbbec_core, sdk_loader...) doit être sur sys.path ---
 import os as _os, sys as _sys
@@ -124,6 +125,7 @@ def main():
     ap.add_argument("npz")
     ap.add_argument("--height", type=float, nargs="+", default=None, help="Taille(s) réelle(s) (m), une par personne dans l'ordre")
     ap.add_argument("--camera-height", type=float, default=None, help="Hauteur réelle de l'objectif (m), si différente de celle du .npz")
+    ap.add_argument("--soft-exit", action="store_true", help="Code 0 aussi pour « exploitable avec réserves »")
     a = ap.parse_args()
     seq = SkeletonSequence.load(a.npz)
     d = a.camera_height if a.camera_height is not None else (float(seq.floor_plane[3]) if seq.has_floor() else None)
@@ -153,7 +155,7 @@ def main():
     print("=" * 74)
     print(["VERDICT : EXPLOITABLE", "VERDICT : EXPLOITABLE AVEC RÉSERVES (voir les ATTENTION)", "VERDICT : À REFAIRE (voir les ÉCHEC)"][worst])
     print("=" * 74)
-    return worst
+    return 0 if (a.soft_exit and worst == 1) else worst
 
 
 if __name__ == "__main__":

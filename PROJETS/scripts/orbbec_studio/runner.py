@@ -10,6 +10,9 @@ from tkinter import messagebox
 
 from .paths import SCRIPT_DIR
 
+# Les scripts enfants écrivent en UTF-8 (sinon cp1252 sous Windows : accents cassés dans la console)
+_ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+
 
 class ScriptRunner:
     def __init__(self, ctx, log, set_status):
@@ -46,7 +49,7 @@ class ScriptRunner:
             flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform.startswith("win") else 0
             self.proc = subprocess.Popen(cmd, cwd=SCRIPT_DIR, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                          text=True, encoding="utf-8", errors="replace", bufsize=1,
-                                         creationflags=flags)
+                                         creationflags=flags, env=_ENV)
             for line in self.proc.stdout:
                 self._queue.put(("line", line))
             self._queue.put(("done", self.proc.wait()))
@@ -63,7 +66,7 @@ class ScriptRunner:
         cmd = [sys.executable, "-u", path] + args
         self.log(f"\n[{datetime.now():%H:%M:%S}] $ {' '.join(cmd)}\n", "cmd")
         proc = subprocess.Popen(cmd, cwd=SCRIPT_DIR, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, encoding="utf-8", errors="replace", bufsize=1)
+                                text=True, encoding="utf-8", errors="replace", bufsize=1, env=_ENV)
         self.detached.append(proc)
 
         def pump():

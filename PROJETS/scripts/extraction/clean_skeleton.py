@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
+r"""
 clean_skeleton.py - Nettoie un squelette brut (skeleton_3d_*.npz) et écrit <nom>_clean.npz + une figure de contrôle.
 
     python clean_skeleton.py ..\\captures\\npx\\skeleton_3d_test_mediapipe.npz

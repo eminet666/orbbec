@@ -1,0 +1,26 @@
+{
+ "skeleton_3d_anne_mediapipe.npz": {
+  "frames": 796,
+  "present_pct": 97.9,
+  "shoulder_cv_pct": 0.0,
+  "thigh_cv_pct": 0.0,
+  "speed_gt5_pct": 0.44,
+  "yaw_total_deg": 418.0,
+  "yaw_max_step_deg": 14.8,
+  "twist_p95_deg": 40.4,
+  "feet_p5_m": -0.05,
+  "camera_height_m": 0.75
+ },
+ "skeleton_3d_etienne_tour_mediapipe.npz": {
+  "frames": 94,
+  "present_pct": 100.0,
+  "shoulder_cv_pct": 0.0,
+  "thigh_cv_pct": 0.0,
+  "speed_gt5_pct": 0.88,
+  "yaw_total_deg": 368.0,
+  "yaw_max_step_deg": 10.3,
+  "twist_p95_deg": 28.1,
+  "feet_p5_m": -0.06,
+  "camera_height_m": 0.75
+ }
+}

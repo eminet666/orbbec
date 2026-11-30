@@ -1,15 +1,17 @@
 # Guide 4 — Tournage et contrôle d'une capture (à lire avant de filmer)
 
-Principe : **un bon tournage vaut mieux qu'un nettoyage compliqué.** On filme selon ce guide, on lance `check_capture.py`, et si le verdict est **À REFAIRE**, on refilme au lieu de chercher un réglage.
+Principe : **un bon tournage vaut mieux qu'un nettoyage compliqué.** On filme selon ce guide, on lance le contrôle (`check_capture.py`, étape « Vérifier » d'Orbbec Studio), et si le verdict est **À REFAIRE**, on refilme au lieu de chercher un réglage.
+
+Ce guide sert aux **deux familles de sorties** : le squelette 3D (mouvement transféré sur un modèle) et le nuage de points (animation de cubes ou de sphères). Les exigences propres au nuage sont au §10.
 
 ---
 
 ## 1. Matériel et réglages Orbbec Viewer
 
 * Flux **Color** (1920×1080 @ 30 fps, MJPG) et **Depth** (640×576 @ 30 fps, NFOV) uniquement ; pas d'IR.
-* Enregistrer dans `PROJETS\captures\bag\` (voir Guide 2).
+* Enregistrer dans `projets\captures\bag\` (voir Guide 2).
 * Caméra **de niveau** (niveau à bulle ou application de niveau sur téléphone), immobile, sur pied. Ne pas la toucher après le début de la capture.
-* **Mesurer la hauteur de l'objectif au sol** (mètre ruban) et la noter : elle est demandée à l'extraction (`--camera-height`).
+* **Mesurer la hauteur de l'objectif au sol** (mètre ruban) et la noter : elle est demandée à l'extraction du squelette (`--camera-height`, champ « Hauteur caméra » de l'onglet 2) et sert à poser le nuage de points au sol (onglet 3).
 
 ## 2. Où placer la caméra et le danseur (géométrie)
 
@@ -44,9 +46,9 @@ Conséquences pratiques :
 
 ## 5. Protocole de tournage (dans cet ordre)
 
-1. **Champ vide pendant 1 à 2 s** (personne dans l'image).
+1. **Champ vide pendant 1 à 2 s** (personne dans l'image). L'extraction de nuage de points mémorise le décor sur les **20 premières trames** (environ 0,7 s) : toute personne déjà présente à ce moment disparaît du nuage.
 2. Le danseur entre, se place **de face** dans la zone, pieds écartés de la largeur des hanches.
-3. **T-pose de 3 s** : debout et droit, bras tendus à l'horizontale, paumes vers le bas, regard devant. Elle sert à calibrer les os.
+3. **T-pose de 3 s** : debout et droit, bras tendus à l'horizontale, paumes vers le bas, regard devant. Elle sert à calibrer les os. Dans Orbbec Studio, **décochez alors « Pas de T-pose »** à l'étape de nettoyage, sinon les jambes ne sont pas calibrées.
 4. **Le mouvement** (au minimum 5 s). Rester dans la zone de travail : pas de marche vers la caméra.
 5. **T-pose de 3 s à la fin** (facultatif mais conseillé sur les longues prises : elle permet de contrôler la dérive).
 6. Laisser tourner 1 s, puis arrêter.
@@ -64,19 +66,33 @@ Pour tester un **demi-tour** ou un tour complet : le faire lentement la premièr
 | À noter | Pourquoi |
 | :--- | :--- |
 | Nom du fichier `.bag` | Retrouver la prise |
-| Hauteur réelle de l'objectif (m) | `--camera-height` |
+| Hauteur réelle de l'objectif (m) | `--camera-height` (onglets 2 et 3) |
 | Taille réelle de chaque danseur (m) | `--height` du contrôle d'échelle |
 | Tenue (clair/sombre, long/ajusté) | Expliquer une profondeur manquante |
 | Caméra de niveau ? | La verticale en dépend |
 
 ## 8. Après le tournage
 
+### Dans Orbbec Studio (onglet 2)
+1. Choisissez le `.bag` (l'onglet 1 permet de le découper : gardez 1 à 2 s de champ vide au début).
+2. Renseignez la **hauteur caméra** et, si vous les connaissez, les **tailles réelles**.
+3. **▶▶ Tout enchaîner** : extraction du squelette, **verdict sur le brut**, puis nettoyage. La chaîne s'arrête si le verdict est « À REFAIRE ».
+
+### En ligne de commande (équivalent)
 ```powershell
 python extract_skeleton.py ..\captures\bag\NOM.bag --detector mediapipe --camera-height 1.05
 python check_capture.py ..\captures\npx\skeleton_3d_NOM_mediapipe.npz --height 1.70 --camera-height 1.05
+python clean_skeleton.py ..\captures\npx\skeleton_3d_NOM_mediapipe.npz -o ..\captures\npx\skeleton_3d_NOM_mediapipe_clean.npz
 ```
+`check_capture.py` s'applique au `.npz` **brut**, avant le nettoyage. Il affiche **EXPLOITABLE**, **EXPLOITABLE AVEC RÉSERVES** ou **À REFAIRE**, avec la correction à apporter au tournage, et renvoie le code 0, 1 ou 2 (l'option `--soft-exit` renvoie 0 pour « avec réserves » : c'est celle qu'utilise l'interface). Ne lancez le nettoyage que si le verdict n'est pas « À REFAIRE ».
 
-Le script affiche **EXPLOITABLE**, **EXPLOITABLE AVEC RÉSERVES** ou **À REFAIRE**, avec la correction à apporter au tournage. Ne lancez le nettoyage que si le verdict n'est pas « À REFAIRE ».
+### Nuage de points
+```powershell
+python extract_cloud.py ..\captures\bag\NOM.bag --voxel 10
+```
+(ou carte 2B de l'onglet 2), puis l'onglet 3 pour générer l'animation (Guide 3).
+
+---
 
 ## 9. Quand refaire la prise
 
@@ -88,9 +104,14 @@ Le script affiche **EXPLOITABLE**, **EXPLOITABLE AVEC RÉSERVES** ou **À REFAIR
 | profondeur des jambes < 50 % (ATTENTION) | Pantalon sombre ou ample | Pantalon clair, mat, ajusté |
 | aucune T-pose | Oubli | T-pose de 3 s au début |
 | verticale incohérente | Caméra penchée ou hauteur fausse | Caler la caméra de niveau, remesurer la hauteur |
+| nuage de points presque vide partout | Personne dans l'image pendant les 20 premières trames | Champ vide 1 à 2 s au début |
+| nuage : trous sur les jambes ou le torse | Vêtements sombres ou brillants (infrarouge absorbé ou réfléchi) | Vêtements clairs et mats |
+| nuage : sujet enfoncé dans le sol | Pieds hors cadre, hauteur caméra inconnue | Pieds visibles, ou renseigner la hauteur caméra à l'onglet 3 |
 | échelle > 10 % d'écart | Hauteur de caméra ou taille fausse | Remesurer |
 
 ## 10. Deux usages, deux exigences
 
 * **Corps de la capture conservé** : les proportions globales comptent (distinguer un petit d'un grand) → hauteur de caméra exacte, taille réelle notée, tenue ajustée, T-pose obligatoire.
 * **Mouvement transféré sur un modèle riggé** (Mixamo ou votre `.blend`) : les longueurs d'os sont remplacées par celles du modèle ; ce sont **les angles, le rythme et la trajectoire** qui comptent → cadrage complet, pas d'occlusion prolongée, peu de sorties de champ. La T-pose reste utile (référence de pose neutre).
+
+* **Nuage de points animé** (cubes, sphères, effets) : c'est la **silhouette** qui compte. Exigences : **champ vide au début** (20 premières trames), **caméra strictement immobile**, **aucun objet mobile dans le fond** (il serait pris pour du mouvement), sujet entre 2,3 m et 3,4 m, vêtements clairs et mats (les zones sombres ou brillantes deviennent des trous dans le nuage), **hauteur de caméra notée** pour poser le sujet au sol. Les couleurs RVB ne sont pas encore enregistrées dans le nuage.

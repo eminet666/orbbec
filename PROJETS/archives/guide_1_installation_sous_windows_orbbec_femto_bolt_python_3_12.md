@@ -1,6 +1,8 @@
 # Guide 1 — Installation complète sous Windows (Orbbec Femto Bolt & Python 3.12)
 
-Ce guide explique comment préparer un poste Windows pour piloter une caméra **Orbbec Femto Bolt**, compiler le module Python `pyorbbecsdk` en version **3.12** et organiser l'espace de travail `PROJETS`.
+Ce guide explique comment préparer un poste Windows pour piloter une caméra **Orbbec Femto Bolt**, compiler le module Python `pyorbbecsdk` en version **3.12**, installer les bibliothèques du pipeline et organiser l'espace de travail `projets`.
+
+> Les chemins de ce guide prennent pour exemple `D:\GITHUB\opera\orbbec\`. Remplacez-les par ceux de votre poste, en gardant la même organisation.
 
 ---
 
@@ -8,9 +10,11 @@ Ce guide explique comment préparer un poste Windows pour piloter une caméra **
 
 La caméra **Orbbec Femto Bolt** possède trois exigences matérielles strictes :
 
-1. **Alimentation secteur $12\text{ V}$ obligatoire :** branchez le bloc d'alimentation $12\text{ V}$ fourni. Le câble USB seul ne suffit pas à alimenter le projecteur laser infrarouge (*Depth Engine*). Vérifiez que la **LED à l'arrière de la caméra est blanc fixe**.
+1. **Alimentation secteur 12 V obligatoire :** branchez le bloc d'alimentation 12 V fourni. Le câble USB seul ne suffit pas à alimenter le projecteur laser infrarouge (*Depth Engine*). Vérifiez que la **LED à l'arrière de la caméra est blanc fixe**.
 2. **Port USB 3.0 / 3.2 SuperSpeed :** connectez la caméra directement sur un port USB bleu (ou annoté `SS`) du PC. Évitez les hubs USB non alimentés et les rallonges passives.
 3. **Carte graphique (GPU) à jour :** le moteur de profondeur (`depthengine.dll`) utilise OpenGL/OpenCL. Évitez d'exécuter les scripts via une session *Bureau à distance Windows (RDP)* qui désactive l'accélération OpenGL.
+
+> La caméra n'est nécessaire que **pour filmer** (Orbbec Viewer). Tout le traitement des `.bag` (Orbbec Studio) se fait hors-ligne, sur n'importe quel PC, sans caméra branchée.
 
 ---
 
@@ -23,7 +27,7 @@ Installez les quatre outils suivants avant de configurer Python :
 2. **Visual Studio Build Tools (ou Visual Studio Community) :** téléchargez l'installateur sur [visualstudio.microsoft.com](https://visualstudio.microsoft.com/fr/downloads/).
    * Cochez uniquement la charge de travail **« Développement Desktop en C++ »** (indispensable pour compiler le lien entre C++ et Python via CMake).
 3. **Git pour Windows :** téléchargez et installez [git-scm.com](https://git-scm.com/download/win) avec les options par défaut.
-4. **Blender (version 4.2 ou 5.0) :** installez [blender.org](https://www.blender.org/download/) dans `C:\Program Files\Blender Foundation\`. Il est utilisé en arrière-plan par les scripts d'export `.fbx`, `.blend` et de rigging 3D.
+4. **Blender 5.0 :** installez [blender.org](https://www.blender.org/download/) dans `C:\Program Files\Blender Foundation\` (chemin par défaut). Blender est lancé en arrière-plan par les outils de génération de modèles riggés (onglet 4) et par les exports `.fbx` et `.blend` des nuages de points (onglet 3). L'interface le détecte seule ; sinon, un bouton **Parcourir...** permet de désigner `blender.exe`. Le `.glb` n'a pas besoin de Blender.
 
 ---
 
@@ -40,7 +44,7 @@ Ce dossier contient désormais :
 * **`lib\OrbbecSDK.lib`** : la bibliothèque nécessaire à la compilation C++.
 * **`extensions\depthengine.dll`** : le moteur de calcul de profondeur ToF.
 
-> **Raccourci conseillé :** faites un clic droit sur `C:\Program Files\ORBBECSDK 2.10.6\bin\OrbbecViewer.exe` $\rightarrow$ *Envoyer vers* $\rightarrow$ *Bureau (créer un raccourci)*.
+> **Raccourci conseillé :** clic droit sur `C:\Program Files\ORBBECSDK 2.10.6\bin\OrbbecViewer.exe` → *Envoyer vers* → *Bureau (créer un raccourci)*.
 
 ---
 
@@ -55,9 +59,9 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ### 4.2. Cloner `pyorbbecsdk` et créer `.venv312`
 ```powershell
-# 1. Créer et ouvrir le dossier racine du projet
-mkdir D:\github\eminet_python\orbbec
-cd D:\github\eminet_python\orbbec
+# 1. Créer et ouvrir le dossier racine
+mkdir D:\GITHUB\opera\orbbec
+cd D:\GITHUB\opera\orbbec
 
 # 2. Cloner le wrapper Python officiel d'Orbbec
 git clone https://github.com/orbbec/pyorbbecsdk.git
@@ -100,19 +104,19 @@ python -c "import tkinter; print('Tkinter OK')"
 L'installateur du SDK Orbbec ne fournit pas de fichier Python précompilé pour Python 3.12. Il faut donc compiler le module **`pyorbbecsdk.cp312-win_amd64.pyd`** à l'aide de CMake.
 
 ### 5.1. Copier les fichiers C++ du SDK dans `pyorbbecsdk`
-1. Créez le sous-dossier `D:\github\eminet_python\orbbec\pyorbbecsdk\sdk\`.
-2. Copiez `C:\Program Files\ORBBECSDK 2.10.6\bin\OrbbecSDK.dll` $\rightarrow$ dans `pyorbbecsdk\sdk\`.
-3. Copiez `C:\Program Files\ORBBECSDK 2.10.6\lib\OrbbecSDK.lib` $\rightarrow$ dans `pyorbbecsdk\sdk\`.
-4. Créez le sous-dossier `D:\github\eminet_python\orbbec\pyorbbecsdk\extensions\`.
+1. Créez le sous-dossier `D:\GITHUB\opera\orbbec\pyorbbecsdk\sdk\`.
+2. Copiez `C:\Program Files\ORBBECSDK 2.10.6\bin\OrbbecSDK.dll` → dans `pyorbbecsdk\sdk\`.
+3. Copiez `C:\Program Files\ORBBECSDK 2.10.6\lib\OrbbecSDK.lib` → dans `pyorbbecsdk\sdk\`.
+4. Créez le sous-dossier `D:\GITHUB\opera\orbbec\pyorbbecsdk\extensions\`.
 5. Copiez `C:\Program Files\ORBBECSDK 2.10.6\extensions\depthengine.dll` dans **deux emplacements** :
-   * `D:\github\eminet_python\orbbec\pyorbbecsdk\extensions\depthengine.dll`
-   * `D:\github\eminet_python\orbbec\pyorbbecsdk\depthengine.dll`
+   * `D:\GITHUB\opera\orbbec\pyorbbecsdk\extensions\depthengine.dll`
+   * `D:\GITHUB\opera\orbbec\pyorbbecsdk\depthengine.dll`
 
 ### 5.2. Compiler avec CMake
 Dans votre terminal PowerShell (toujours avec `(.venv312)` actif) :
 
 ```powershell
-cd D:\github\eminet_python\orbbec\pyorbbecsdk
+cd D:\GITHUB\opera\orbbec\pyorbbecsdk
 mkdir build
 cd build
 
@@ -130,8 +134,8 @@ cmake --build . --config Release
 Une fois que la console affiche `Build succeeded` :
 
 1. Récupérez le fichier généré **`pyorbbecsdk.cp312-win_amd64.pyd`** dans `pyorbbecsdk\build\lib\Release\` (ou `pyorbbecsdk\build\Release\`).
-2. Copiez **`pyorbbecsdk.cp312-win_amd64.pyd`** et **`OrbbecSDK.dll`** à la racine de `D:\github\eminet_python\orbbec\pyorbbecsdk\`.
-3. *(Recommandé pour lancer des scripts depuis n'importe quel dossier)* Copiez également ces éléments dans `D:\github\eminet_python\orbbec\.venv312\Lib\site-packages\` :
+2. Copiez **`pyorbbecsdk.cp312-win_amd64.pyd`** et **`OrbbecSDK.dll`** à la racine de `D:\GITHUB\opera\orbbec\pyorbbecsdk\`.
+3. **Recommandé** (les outils trouvent alors le SDK depuis n'importe quel dossier) : copiez également ces éléments dans `D:\GITHUB\opera\orbbec\.venv312\Lib\site-packages\` :
    * `pyorbbecsdk.cp312-win_amd64.pyd`
    * `OrbbecSDK.dll`
    * `depthengine.dll`
@@ -139,34 +143,59 @@ Une fois que la console affiche `Build succeeded` :
 
 ---
 
-## 6. Arborescence complète du dossier `PROJETS`
+## 6. Arborescence du dossier de travail
 
-Pour garder le dépôt Git `pyorbbecsdk` propre et faciliter les mises à jour, tous vos fichiers de travail sont regroupés dans **`PROJETS`** :
+Tous les fichiers de travail sont regroupés dans **`projets`**, à côté du dépôt `pyorbbecsdk` (qui reste propre et facile à mettre à jour) :
 
 ```text
-D:\github\eminet_python\orbbec\
+D:\GITHUB\opera\orbbec\
 ├── .venv312\                         # Environnement virtuel Python 3.12
-├── pyorbbecsdk\                      # Wrapper compilé (.pyd, OrbbecSDK.dll, depthengine.dll, extensions/)
-└── PROJETS\
-    ├── Lancer_Studio_Orbbec.bat      # Raccourci double-clic pour démarrer l'interface graphique
-    ├── archives\                     # Guides et tutoriels Markdown (.md) lus dans l'onglet 0
+├── pyorbbecsdk\                      # Wrapper compilé (.pyd, OrbbecSDK.dll, depthengine.dll, extensions\)
+└── projets\
+    ├── archives\                     # Guides Markdown (.md) lus dans l'onglet 0
+    ├── assets\
+    │   └── 3Dmodels\                 # Modèles à animer (.fbx Mixamo, .blend) pour l'onglet 4
     ├── captures\
-    │   ├── bag\                      # Captures brutes Orbbec Viewer (.bag) et extraits (*_trim_*.bag)
-    │   ├── npx\                      # Données 3D NumPy : squelettes (skeleton_3d_*.npz) & séquences (seq_3d_body_*.npz)
-    │   └── txt\                      # Nuages de points 3D statiques (frame_3d_points_*.txt)
+    │   ├── bag\                      # Captures brutes d'Orbbec Viewer (.bag) et extraits (*_trim_*.bag)
+    │   ├── npx\                      # Données NumPy (.npz) : squelettes (skeleton_3d_*) et nuages (cloud_3d_*)
+    │   └── txt\                      # Nuages de points statiques (.txt) — reprise prévue
     ├── exports\
-    │   ├── blend\                    # Scènes Blender éditables avec armature et mannequin (.blend)
-    │   ├── fbx\                      # Animations riggées ou séquences maillées pour Unity / Unreal / TouchDesigner (.fbx)
-    │   ├── glb\                      # Modèles et animations 3D standards glTF 2.0 (.glb)
-    │   └── obj\                      # Maillages statiques Wavefront (.obj)
-    └── scripts\                      # Interface Tkinter (orbbec_studio_gui.py) et scripts de traitement
+    │   ├── blend\                    # Scènes Blender (.blend)
+    │   ├── fbx\                      # Animations FBX (Unity / Unreal / TouchDesigner)
+    │   ├── glb\                      # Animations glTF 2.0 binaires (.glb)
+    │   └── obj\                      # Maillages statiques Wavefront (.obj) — reprise prévue
+    └── scripts\                      # Tout le code
+        ├── orbbec_studio.py          # Lanceur de l'interface graphique
+        ├── extract_skeleton.py       # Lanceurs (même nom que la commande) :
+        ├── clean_skeleton.py         #   chacun exécute le vrai script d'un sous-dossier
+        ├── check_capture.py
+        ├── extract_cloud.py          #   -> extraction\cloud_extractor.py
+        ├── make_blend.py
+        ├── make_model.py
+        ├── make_cloud.py             #   -> modeles3d\cloud_builder.py
+        ├── orbbec_play_bag.py        # Lecteur de .bag (fenêtre séparée)
+        ├── orbbec_trim_bag.py        # Découpe de .bag
+        ├── sdk_loader.py             # Préparation du SDK Orbbec
+        ├── extraction\               # Squelette et nuage : extraction, nettoyage, contrôle
+        ├── modeles3d\                # Blender : mannequin, modèle riggé, nuages animés
+        ├── orbbec_core\              # Lecture des .bag, format .npz v2, nettoyage
+        ├── orbbec_studio\            # Interface (onglets dans modules\)
+        ├── orbbec_player\ orbbec_export\ bag\ models\ outils\
+        └── ...
 ```
 
-### Création du lanceur rapide `Lancer_Studio_Orbbec.bat`
-Créez un fichier texte nommé `Lancer_Studio_Orbbec.bat` dans `PROJETS\` contenant ces deux lignes :
+### Lancer l'interface
+Dans PowerShell, avec `(.venv312)` actif :
+```powershell
+cd D:\GITHUB\opera\orbbec\projets\scripts
+python orbbec_studio.py
+```
+Pour ouvrir l'interface avec un `.bag` déjà sélectionné : `python orbbec_studio.py ..\captures\bag\NOM.bag`.
+
+**Raccourci double-clic (facultatif)** : créez `Lancer_Studio_Orbbec.bat` dans `projets\` (adaptez les chemins) :
 ```bat
 @echo off
-D:\github\eminet_python\orbbec\.venv312\Scripts\python.exe D:\github\eminet_python\orbbec\PROJETS\scripts\orbbec_studio_gui.py
+D:\GITHUB\opera\orbbec\.venv312\Scripts\python.exe D:\GITHUB\opera\orbbec\projets\scripts\orbbec_studio.py
 pause
 ```
 
@@ -174,7 +203,8 @@ pause
 
 ## 7. Validation rapide de l'installation
 
-Exécutez le script `PROJETS\scripts\test_minimal.py` pour vérifier que la caméra et le moteur de profondeur répondent :
+### 7.1. La caméra répond (caméra branchée)
+Exécutez le script `test_minimal.py` pour vérifier que la caméra et le moteur de profondeur répondent :
 
 ```python
 from pyorbbecsdk import Context, Pipeline, Config, OBSensorType
@@ -200,10 +230,23 @@ if frames and frames.get_depth_frame():
 pipe.stop()
 ```
 
+### 7.2. Le SDK se charge sans caméra
+Pour traiter des `.bag` sur un PC sans caméra, il suffit que ceci fonctionne :
+```powershell
+python -c "from pyorbbecsdk import Pipeline, PlaybackDevice; print('SDK OK')"
+```
+
+### 7.3. Les outils du pipeline (facultatif)
+Depuis `projets\scripts` : `python outils\selftest.py` lance les tests automatiques des outils (squelette, nettoyage, modèles).
+
 ### Dépannage express
 
 | Message d'erreur | Cause | Solution |
 | :--- | :--- | :--- |
 | `No module named 'pyorbbecsdk'` | Le `.pyd` n'est pas trouvé par Python | Vérifiez la présence de `pyorbbecsdk.cp312-win_amd64.pyd` dans `pyorbbecsdk\` et `.venv312\Lib\site-packages\`. |
-| `OBError: DeviceComponentPtr is nullptr` | Moteur ToF non chargé ou manque de puissance | Copiez `depthengine.dll` dans `extensions\` + racine, et vérifiez l'alimentation **$12\text{ V}$**. |
+| `pyorbbecsdk introuvable` (extraction de nuage) | Même cause | Même solution ; sinon vérifiez `scripts\sdk_loader.py`. |
+| `OBError: DeviceComponentPtr is nullptr` | Moteur ToF non chargé ou manque de puissance | Copiez `depthengine.dll` dans `extensions\` + racine, et vérifiez l'alimentation **12 V**. |
 | `Could not find Findpybind11.cmake` | CMake ne localise pas `pybind11` | Passez explicitement `-Dpybind11_DIR="$pybind_path"` à la commande `cmake`. |
+| `Blender introuvable` | Blender non installé au chemin par défaut | Dans l'onglet 3 ou 4, bouton **Parcourir...** puis `C:\Program Files\Blender Foundation\Blender 5.0\blender.exe`. |
+| `SyntaxWarning: invalid escape sequence` au lancement d'un outil | Docstring d'un lanceur avec des `\` | Sans gravité. Pour le supprimer, ajoutez un `r` devant les `"""` de la ligne 2 du lanceur (`r"""Lanceur : ...`). |
+| Accents remplacés par `�` dans la console | Ancienne version de `runner.py` | Utiliser la version qui lance les outils en UTF-8 (`PYTHONUTF8=1`). |
