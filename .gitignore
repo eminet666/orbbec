@@ -1,9 +1,15 @@
 # ==========================================
 # Dossiers spécifiques au projet
 # ==========================================
-/eminet_orbbec.code-workspace
+eminet_orbbec.code-workspace
 .venv312/
+
 /pyorbbecsdk/
+/pyorbbecsdk/extensions/
+/pyorbbecsdk/depthengine.dll
+/pyorbbecsdk/OrbbecSDK.dll
+/pyorbbecsdk/
+
 **/captures/npx
 **/captures/txt
 **/captures/bag
