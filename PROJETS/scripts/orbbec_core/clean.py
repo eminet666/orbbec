@@ -383,7 +383,172 @@ def place_on_ray(P, ray, length, prior_dist, guard=0.0, prev_pos=None, jump=0.20
     return lam * ray
 
 
-def project_bones(J, valid, L, reliable=None, Wd=None):
+def _leg_candidates(P, ray, length):
+    """Les deux points du rayon situés à `length` de P : (2,3) positions et (2,) distances à la caméra."""
+    b = float(ray @ P)
+    disc = b * b - float(P @ P) + length * length
+    if disc <= 0:                                   # rayon hors de la sphère : point d'approche minimale
+        p = P + length * _unit(b * ray - P)
+        return np.stack([p, p]), np.full(2, float(np.linalg.norm(p)))
+    sq = np.sqrt(disc)
+    lams = np.array([b - sq, b + sq])
+    lams = np.where(lams < 0.2, b + sq, lams)
+    return lams[:, None] * ray[None, :], lams
+
+
+def _viterbi_two(pts, unary, cap):
+    """Choix global (Viterbi) entre les 2 solutions de chaque trame : coût = termes a priori + déplacement entre
+    trames consécutives (écrêté à `cap` m). Contrairement à un choix trame à trame, une trame ambiguë (jambes
+    croisées) est tranchée par la continuité du mouvement avant ET après."""
+    T = len(pts)
+    cost, back = unary[0].copy(), np.zeros((T, 2), np.int8)
+    for t in range(1, T):
+        d = np.minimum(np.linalg.norm(pts[t][:, None, :] - pts[t - 1][None, :, :], axis=2), cap)   # [s, s']
+        c = cost[None, :] + d
+        back[t] = np.argmin(c, axis=1)
+        cost = c[np.arange(2), back[t]] + unary[t]
+    st = np.zeros(T, np.int8)
+    st[-1] = int(np.argmin(cost))
+    for t in range(T - 1, 0, -1):
+        st[t - 1] = back[t, st[t]]
+    return st
+
+
+LEG_PRIOR_W, LEG_FLOOR_W, LEG_JUMP_CAP = 0.1, 0.3, 0.5
+
+
+def refine_legs(J, out, valid, L, reliable, floor=None):
+    """Genoux et chevilles dont la profondeur n'est pas mesurée : choix devant/derrière par Viterbi sur chaque
+    suite de trames consécutives (genou d'abord, puis cheville autour du genou retenu). Termes a priori : écart à la
+    profondeur estimée ; pour la cheville, proximité du sol (hauteur ~ ANKLE_HEIGHT) si le sol est connu."""
+    idx = np.where(valid & np.all(np.isfinite(out[:, 23]), axis=1))[0]
+    if len(idx) < 2:
+        return out
+    runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
+    for hp, kn, an, feet in ((23, 25, 27, (29, 31)), (24, 26, 28, (30, 32))):
+        for run in runs:
+            if len(run) < 2:
+                continue
+            for parent, c, length in ((hp, kn, L["thigh"]), (kn, an, L["shin"])):
+                if reliable[c]:
+                    continue
+                cand = [_leg_candidates(out[t, parent], _unit(J[t, c]), length) for t in run]
+                pts = np.stack([x[0] for x in cand])
+                lams = np.stack([x[1] for x in cand])
+                unary = LEG_PRIOR_W * np.abs(lams - np.linalg.norm(J[run, c], axis=1)[:, None])
+                if floor is not None and c == an:
+                    up, d = floor
+                    h = d + pts @ up
+                    unary = unary + LEG_FLOOR_W * np.minimum(np.abs(h - ANKLE_HEIGHT), 0.3)
+                st = _viterbi_two(pts, unary, LEG_JUMP_CAP)
+                out[run, c] = pts[np.arange(len(run)), st]
+            if not (reliable[kn] and reliable[an]):
+                for f in feet:
+                    out[run, f] = out[run, an] + (J[run, f] - J[run, an])
+    return out
+
+
+LEG_MIN_KNEE, LEG_MIN_ANKLE = 0.15, 0.11      # écart minimal entre les deux genoux / chevilles (m) : épaisseur des jambes du mannequin
+
+
+def _separate(o, a, b, pa, pb, length, dmin, last, key):
+    """Écarte les articulations a et b (gauche/droite) si elles sont plus proches que dmin, en gardant les
+    longueurs d'os (chaque point est reprojeté sur la sphère centrée sur son parent)."""
+    d = o[a] - o[b]
+    dist = float(np.linalg.norm(d))
+    if dist >= dmin:
+        return False
+    if dist > 0.02:
+        u = d / dist
+        last[key] = u
+    else:                                          # jambes confondues : on garde la direction de la trame précédente
+        u = last.get(key)
+        if u is None:
+            u = _unit(o[23] - o[24])
+    for _ in range(4):
+        dist = float(np.linalg.norm(o[a] - o[b]))
+        if dist >= dmin - 1e-3:
+            break
+        s = (dmin - dist) / 2
+        o[a] = o[pa] + length * _unit(o[a] + u * s - o[pa])
+        o[b] = o[pb] + length * _unit(o[b] - u * s - o[pb])
+    return True
+
+
+def separate_legs(out, valid, L, min_knee=None, min_ankle=None):
+    """Évite que les deux jambes s'interpénètrent : genoux puis chevilles écartés au minimum ; la jambe suit le
+    genou déplacé et les pieds suivent la cheville. Renvoie (out, nombre de trames modifiées)."""
+    min_knee = LEG_MIN_KNEE if min_knee is None else min_knee
+    min_ankle = LEG_MIN_ANKLE if min_ankle is None else min_ankle
+    last, n = {}, 0
+    for t in np.where(valid)[0]:
+        o = out[t]
+        if not np.all(np.isfinite(o[[23, 24, 25, 26, 27, 28]])):
+            continue
+        old = {j: o[j].copy() for j in (25, 26, 27, 28)}
+        ch = _separate(o, 25, 26, 23, 24, L["thigh"], min_knee, last, "k")
+        for kn, an in ((25, 27), (26, 28)):
+            o[an] += o[kn] - old[kn]               # le tibia suit le genou déplacé
+        ch = _separate(o, 27, 28, 25, 26, L["shin"], min_ankle, last, "a") or ch
+        for an, feet in ((27, (29, 31)), (28, (30, 32))):
+            dlt = o[an] - old[an]
+            for f in feet:
+                o[f] += dlt
+        n += int(ch or np.any(o[25] != old[25]) or np.any(o[26] != old[26]))
+    return out, n
+
+
+ARM_MIN_ELBOW, ARM_MIN_WRIST = 0.12, 0.10     # distance minimale à l'axe du tronc (bassin -> centre des épaules), en m
+
+
+def _axis_point(p, a, b):
+    ab = b - a
+    u = float(np.clip((p - a) @ ab / max(float(ab @ ab), 1e-9), 0.0, 1.0))
+    return a + u * ab
+
+
+def separate_arms(out, valid, L, min_elbow=None, min_wrist=None):
+    """Empêche coudes et poignets de traverser le tronc (la profondeur estimée de la main peut les y amener) :
+    chaque point est écarté de l'axe du tronc puis reprojeté sur la sphère centrée sur son parent (longueurs d'os
+    conservées) ; l'avant-bras suit le coude et la main suit le poignet. Renvoie (out, nombre de trames modifiées)."""
+    min_elbow = ARM_MIN_ELBOW if min_elbow is None else min_elbow
+    min_wrist = ARM_MIN_WRIST if min_wrist is None else min_wrist
+    n = 0
+    for t in np.where(valid)[0]:
+        o = out[t]
+        if not np.all(np.isfinite(o[[11, 12, 13, 14, 15, 16, 23, 24]])):
+            continue
+        a, b = 0.5 * (o[23] + o[24]), 0.5 * (o[11] + o[12])
+        ch = False
+        for sh, el, wr, hand in ((11, 13, 15, (17, 19, 21)), (12, 14, 16, (18, 20, 22))):
+            old_wr = o[wr].copy()
+            for joint, parent, length, dmin in ((el, sh, L["upper_arm"], min_elbow), (wr, el, L["forearm"], min_wrist)):
+                old_j = o[joint].copy()
+                for _ in range(3):
+                    c = _axis_point(o[joint], a, b)
+                    v = o[joint] - c
+                    d = float(np.linalg.norm(v))
+                    if d >= dmin - 1e-3:
+                        break
+                    if d < 0.01:                                  # sur l'axe : on écarte du côté de l'épaule
+                        v = o[sh] - c
+                        d = float(np.linalg.norm(v))
+                        if d < 1e-6:
+                            break
+                    u = v / d
+                    o[joint] = o[parent] + length * _unit(c + u * dmin - o[parent])
+                if np.any(o[joint] != old_j):
+                    ch = True
+                if joint == el:
+                    o[wr] += o[el] - old_j                        # l'avant-bras suit le coude déplacé
+            dlt = o[wr] - old_wr
+            for h in hand:
+                o[h] += dlt
+        n += int(ch)
+    return out, n
+
+
+def project_bones(J, valid, L, reliable=None, Wd=None, floor=None):
     """Squelette à longueurs constantes, de la racine vers les extrémités. Pour une articulation dont la
     profondeur est fiable (`reliable`), on garde la direction mesurée en 3D ; sinon on la place sur son rayon de
     visée à la distance imposée par la longueur de l'os (la profondeur estimée ne sert qu'à choisir entre les
@@ -436,7 +601,7 @@ def project_bones(J, valid, L, reliable=None, Wd=None):
             o[f] = head + (j[f] - head_m)
         out[t] = o
         last = t if (last is None or t - last <= 3) else None   # trou > 3 trames : on repart de l'a priori
-    return out
+    return refine_legs(J, out, valid, L, rel, floor)
 
 
 def _fill_short_gaps(valid, max_gap):
@@ -479,7 +644,13 @@ def _run_person(J, C, inside, valid, fps, cutoff_scale, use_tpose, max_gap_s, L_
     else:
         L, method, n_cal = L_fixed
     valid_out = _fill_short_gaps(valid, int(max_gap_s * fps))
-    Jp = project_bones(Js, valid_out, L, reliable, Wd)
+    Jp = project_bones(Js, valid_out, L, reliable, Wd, floor)
+    Jp, n_sep = separate_legs(Jp, valid_out, L)
+    Jp, n_arm = separate_arms(Jp, valid_out, L)
+    if n_arm:
+        print(f"  [bras] écartement du tronc appliqué sur {n_arm} trames (coude/poignet dans le tronc)")
+    if n_sep:
+        print(f"  [jambes] écartement minimal appliqué sur {n_sep} trames (jambes trop proches / interpénétration)")
     return dict(W=W, Jf=Jf, flips=flips, n_outliers=int(outl.sum()), Js=Js, segs=segs, L=L, method=method,
                 n_cal=n_cal, valid_out=valid_out, Jp=Jp, axis_signs=signs, axis_corr=corr)
 

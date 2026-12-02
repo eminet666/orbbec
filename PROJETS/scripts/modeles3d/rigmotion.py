@@ -83,6 +83,19 @@ def _smooth01(x):
     return x * x * (3 - 2 * x)
 
 
+def _tsmooth(v, sigma=None):
+    """Lissage gaussien le long du temps (axe 0) d'un tableau (T,...) ; inchangé si T < 5 (calculs de repos)."""
+    v = np.asarray(v, float)
+    sigma = HINGE_SIGMA if sigma is None else sigma
+    if v.ndim < 2 or len(v) < 5 or sigma < 0.3:
+        return v
+    k = np.arange(-int(3 * sigma), int(3 * sigma) + 1)
+    g = np.exp(-0.5 * (k / sigma) ** 2); g /= g.sum()
+    pad = len(k) // 2
+    X = np.pad(v, [(pad, pad)] + [(0, 0)] * (v.ndim - 1), mode="edge")
+    return np.stack([np.convolve(X[:, c], g, mode="valid") for c in range(v.shape[1])], 1)
+
+
 def _blend_dir(fallback, raw, lmin, lmax, c0, c1, ref=None):
     """Direction mesurée `raw` (T,3) fondue vers `fallback` (unitaire) quand elle est implausible : longueur hors
     [lmin, lmax] ou angle avec `ref` (défaut : fallback) hors de [c0..] ; poids continu (pas de saut)."""
@@ -187,6 +200,7 @@ def frame(y, side):
     return np.stack([x, y, np.cross(x, y)], axis=-1)
 
 
+USE_ELBOW_HINGE, HINGE_MIN_DEG, HINGE_RAMP_DEG, HINGE_SIGMA = True, 30.0, 40.0, 2.0   # roulis du bras imposé par le plan de flexion du coude
 FLEX_ARM, FLEX_LEG = -0.82, -0.90      # cos(angle max entre os parent et enfant) : coude ~145°, genou ~155° de flexion
 
 
@@ -216,10 +230,24 @@ def bone_frames(P, ends=None, override=None):
          "Neck": frame(y["Neck"], _unit(sS + sD)), "Head": frame(y["Head"], sD)}
     if override:
         F.update(override)
+    hinge = {}
     for n, par, _, _ in BONES:
         if n not in F:
             Fp = F[par] * np.array([1.0, -1.0, -1.0]) if n.endswith("UpLeg") else F[par]   # jambes : opposées au bassin -> on retourne le repère parent (sinon la torsion est instable)
             F[n] = rmin(Fp[..., :, 1], y[n]) @ Fp
+            if USE_ELBOW_HINGE and n in ("LeftArm", "RightArm"):
+                # Coude = charnière : l'axe x du bras ET de l'avant-bras est la normale du plan épaule-coude-poignet.
+                # Le roulis du bras suit donc le plan de flexion mesuré (au lieu d'une rotation minimale depuis le tronc,
+                # qui tord le coude quand le bras tourne). Bras presque tendu : plan indéfini -> repère minimal.
+                fore = n.replace("Arm", "ForeArm")
+                cr = _tsmooth(np.cross(y[n], y[fore]))               # normale pondérée par sin(flexion), lissée dans le temps
+                sinb = np.linalg.norm(cr, axis=-1, keepdims=True)
+                ang = np.degrees(np.arctan2(sinb, _tsmooth(np.sum(y[n] * y[fore], -1, keepdims=True))))
+                w = _smooth01((ang - HINGE_MIN_DEG) / HINGE_RAMP_DEG)
+                hinge[n] = _unit(F[n][..., :, 0] + w * (cr / np.maximum(sinb, 1e-9) - F[n][..., :, 0]))
+                F[n] = frame(y[n], hinge[n])
+            elif USE_ELBOW_HINGE and n in ("LeftForeArm", "RightForeArm"):
+                F[n] = frame(y[n], hinge[n.replace("ForeArm", "Arm")])
     return F
 
 

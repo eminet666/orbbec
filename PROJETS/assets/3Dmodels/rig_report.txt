@@ -1,0 +1,264 @@
+========================================================================
+Blender 5.0.0 | fichier : antoine_hugo_tpose.blend
+Unités : système METRIC, échelle 1.0, longueur METERS
+Images/s de la scène : 24 | actions : 0
+Objets : ARMATURE 2, EMPTY 1, MESH 84
+------------------------------------------------------------------------
+ARMATURE « metarig » : 29 os dont 29 déformants
+  convention de noms : Convention Blender (.L / .R)
+  échelle objet (0.892, 0.892, 0.892) (doit être 1,1,1 : sinon « Apply Scale »)
+  rotation objet (0.0, -0.0, 90.0) deg
+  hauteur des os : de 0.00 à 1.77 m (taille ≈ 1.76 m)
+  pose de repos : T-pose (bras à -1° sous l'horizontale)
+  contraintes sur les os : 0
+  modes de rotation : {'QUATERNION': 23, 'YXZ': 6}
+  animation : aucune action active
+  correspondance humanoïde détectée (rôle, côté -> os) :
+    hips         -> pelvis.L
+    spine        -> spine
+    neck         -> NON TROUVÉ
+    head         -> NON TROUVÉ
+    shoulder   L -> shoulder.L
+    shoulder   R -> shoulder.R
+    upperarm   L -> upper_arm.L
+    upperarm   R -> upper_arm.R
+    forearm    L -> forearm.L
+    forearm    R -> forearm.R
+    hand       L -> hand.L
+    hand       R -> hand.R
+    thigh      L -> thigh.L
+    thigh      R -> thigh.R
+    shin       L -> shin.L
+    shin       R -> shin.R
+    foot       L -> foot.L
+    foot       R -> foot.R
+    toe        L -> toe.L
+    toe        R -> toe.R
+  hiérarchie (os, longueur) :
+    spine  [0.136 m]
+      spine.001  [0.122 m]
+        spine.002  [0.154 m]
+          spine.003  [0.172 m]
+            spine.004  [0.059 m]
+              spine.005  [0.056 m]
+                spine.006  [0.177 m]
+            shoulder.L  [0.156 m]
+              upper_arm.L  [0.319 m]
+                forearm.L  [0.233 m]
+                  hand.L  [0.162 m]
+            shoulder.R  [0.156 m]
+              upper_arm.R  [0.319 m]
+                forearm.R  [0.233 m]
+                  hand.R  [0.162 m]
+            breast.L  [0.124 m]
+            breast.R  [0.124 m]
+      pelvis.L  [0.185 m]
+      pelvis.R  [0.185 m]
+      thigh.L  [0.481 m]
+        shin.L  [0.406 m]
+          foot.L  [0.115 m]
+            toe.L  [0.060 m]
+            heel.02.L  [0.071 m]
+      thigh.R  [0.481 m]
+        shin.R  [0.406 m]
+          foot.R  [0.115 m]
+            toe.R  [0.060 m]
+            heel.02.R  [0.071 m]
+------------------------------------------------------------------------
+ARMATURE « rig » : 218 os dont 35 déformants
+  convention de noms : Rigify (os DEF-/ORG-/MCH-)
+  échelle objet (1.0, 1.0, 1.0) (doit être 1,1,1 : sinon « Apply Scale »)
+  rotation objet (0.0, -0.0, 0.0) deg
+  hauteur des os : de -0.00 à 1.98 m (taille ≈ 1.98 m)
+  pose de repos : T-pose (bras à -1° sous l'horizontale)
+  contraintes sur les os : 235 (IK/copies : le transfert devra en tenir compte)
+  modes de rotation : {'QUATERNION': 166, 'ZXY': 42, 'YXZ': 10}
+  animation : aucune action active
+  correspondance humanoïde détectée (rôle, côté -> os) :
+    hips         -> DEF-pelvis.L
+    spine        -> DEF-spine
+    neck         -> NON TROUVÉ
+    head         -> NON TROUVÉ
+    shoulder   L -> DEF-shoulder.L
+    shoulder   R -> DEF-shoulder.R
+    upperarm   L -> DEF-upper_arm.L
+    upperarm   R -> DEF-upper_arm.R
+    forearm    L -> DEF-forearm.L
+    forearm    R -> DEF-forearm.R
+    hand       L -> DEF-hand.L
+    hand       R -> DEF-hand.R
+    thigh      L -> DEF-thigh.L
+    thigh      R -> DEF-thigh.R
+    shin       L -> DEF-shin.L
+    shin       R -> DEF-shin.R
+    foot       L -> DEF-foot.L
+    foot       R -> DEF-foot.R
+    toe        L -> DEF-toe.L
+    toe        R -> DEF-toe.R
+  hiérarchie (os, longueur) :
+    root  [1.000 m, non déformant]
+      DEF-spine  [0.152 m]
+        DEF-spine.001  [0.137 m]
+          DEF-spine.002  [0.173 m]
+            DEF-spine.003  [0.193 m]
+              DEF-spine.004  [0.066 m]
+                DEF-spine.005  [0.063 m]
+                  DEF-spine.006  [0.198 m]
+      VIS_upper_arm_ik_pole.L  [0.026 m, non déformant]
+      VIS_upper_arm_ik_pole.R  [0.026 m, non déformant]
+      VIS_thigh_ik_pole.L  [0.045 m, non déformant]
+      VIS_thigh_ik_pole.R  [0.045 m, non déformant]
+    MCH-torso.parent  [0.131 m, non déformant]
+      torso  [0.393 m, non déformant]
+        hips  [0.164 m, non déformant]
+        chest  [0.218 m, non déformant]
+        MCH-spine.001  [0.065 m, non déformant]
+          spine_fk.001  [0.137 m, non déformant]
+            MCH-spine  [0.065 m, non déformant]
+              spine_fk  [0.152 m, non déformant]
+                tweak_spine  [0.076 m, non déformant]
+                  ORG-spine  [0.152 m, non déformant]
+                    ORG-pelvis.L  [0.207 m, non déformant]
+                      DEF-pelvis.L  [0.207 m]
+                    ORG-pelvis.R  [0.207 m, non déformant]
+                      DEF-pelvis.R  [0.207 m]
+                    ORG-thigh.L  [0.539 m, non déformant]
+                      ORG-shin.L  [0.454 m, non déformant]
+                        ORG-foot.L  [0.129 m, non déformant]
+                          ORG-toe.L  [0.067 m, non déformant]
+                          ORG-heel.02.L  [0.080 m, non déformant]
+                          MCH-toe.L  [0.017 m, non déformant]
+                            toe.L  [0.067 m, non déformant]
+                          MCH-foot_tweak.L  [0.016 m, non déformant]
+                            foot_tweak.L  [0.032 m, non déformant]
+                        MCH-shin_tweak.L  [0.057 m, non déformant]
+                          shin_tweak.L  [0.114 m, non déformant]
+                        MCH-shin_tweak.L.001  [0.057 m, non déformant]
+                          shin_tweak.L.001  [0.114 m, non déformant]
+                      MCH-thigh_tweak.L.001  [0.067 m, non déformant]
+                        thigh_tweak.L.001  [0.135 m, non déformant]
+                    ORG-thigh.R  [0.539 m, non déformant]
+                      ORG-shin.R  [0.454 m, non déformant]
+                        ORG-foot.R  [0.129 m, non déformant]
+                          ORG-toe.R  [0.067 m, non déformant]
+                          ORG-heel.02.R  [0.080 m, non déformant]
+                          MCH-toe.R  [0.017 m, non déformant]
+                            toe.R  [0.067 m, non déformant]
+                          MCH-foot_tweak.R  [0.016 m, non déformant]
+                            foot_tweak.R  [0.032 m, non déformant]
+                        MCH-shin_tweak.R  [0.057 m, non déformant]
+                          shin_tweak.R  [0.114 m, non déformant]
+                        MCH-shin_tweak.R.001  [0.057 m, non déformant]
+                          shin_tweak.R.001  [0.114 m, non déformant]
+                      MCH-thigh_tweak.R.001  [0.067 m, non déformant]
+                        thigh_tweak.R.001  [0.135 m, non déformant]
+                    MCH-thigh_parent.L  [0.135 m, non déformant]
+                      MCH-thigh_parent_socket.L  [0.045 m, non déformant]
+                        thigh_parent.L  [0.135 m, non déformant]
+                      thigh_fk.L  [0.539 m, non déformant]
+                        shin_fk.L  [0.454 m, non déformant]
+                          MCH-foot_fk.L  [0.032 m, non déformant]
+                            foot_fk.L  [0.129 m, non déformant]
+                      thigh_ik.L  [0.539 m, non déformant]
+                        MCH-shin_ik.L  [0.454 m, non déformant]
+                      MCH-thigh_ik_stretch.L  [0.987 m, non déformant]
+                    MCH-thigh_tweak.L  [0.067 m, non déformant]
+                      thigh_tweak.L  [0.135 m, non déformant]
+                    DEF-thigh.L  [0.269 m]
+                      DEF-thigh.L.001  [0.269 m]
+                        DEF-shin.L  [0.227 m]
+                          DEF-shin.L.001  [0.227 m]
+                            DEF-foot.L  [0.129 m]
+                              DEF-toe.L  [0.067 m]
+                    MCH-thigh_parent.R  [0.135 m, non déformant]
+                      MCH-thigh_parent_socket.R  [0.045 m, non déformant]
+                        thigh_parent.R  [0.135 m, non déformant]
+                      thigh_fk.R  [0.539 m, non déformant]
+                        shin_fk.R  [0.454 m, non déformant]
+                          MCH-foot_fk.R  [0.032 m, non déformant]
+                            foot_fk.R  [0.129 m, non déformant]
+                      thigh_ik.R  [0.539 m, non déformant]
+                        MCH-shin_ik.R  [0.454 m, non déformant]
+                      MCH-thigh_ik_stretch.R  [0.987 m, non déformant]
+                    MCH-thigh_tweak.R  [0.067 m, non déformant]
+                      thigh_tweak.R  [0.135 m, non déformant]
+                    DEF-thigh.R  [0.269 m]
+                      DEF-thigh.R.001  [0.269 m]
+                        DEF-shin.R  [0.227 m]
+                          DEF-shin.R.001  [0.227 m]
+                            DEF-foot.R  [0.129 m]
+                              DEF-toe.R  [0.067 m]
+                tweak_spine.001  [0.068 m, non déformant]
+                  ORG-spine.001  [0.137 m, non déformant]
+                MCH-WGT-hips  [0.152 m, non déformant]
+        MCH-spine.002  [0.065 m, non déformant]
+          spine_fk.002  [0.173 m, non déformant]
+            MCH-pivot  [0.098 m, non déformant]
+              tweak_spine.002  [0.086 m, non déformant]
+                ORG-spine.002  [0.173 m, non déformant]
+            MCH-spine.003  [0.065 m, non déformant]
+              spine_fk.003  [0.193 m, non déformant]
+                ORG-spine.004  [0.066 m, non déformant]
+                  ORG-spine.005  [0.063 m, non déformant]
+                    ORG-spine.006  [0.198 m, non déformant]
+                MCH-ROT-neck  [0.066 m, non déformant]
+                  neck  [0.128 m, non déformant]
+                    MCH-ROT-head  [0.198 m, non déformant]
+                      head  [0.198 m, non déformant]
+                    tweak_spine.004  [0.033 m, non déformant]
+                    MCH-STR-neck  [0.128 m, non déformant]
+                      MCH-spine.005  [0.016 m, non déformant]
+                        tweak_spine.005  [0.031 m, non déformant]
+                tweak_spine.003  [0.096 m, non déformant]
+                  ORG-spine.003  [0.193 m, non déformant]
+                    ORG-shoulder.L  [0.175 m, non déformant]
+                      ORG-upper_arm.L  [0.357 m, non déformant]
+                        ORG-forearm.L  [0.262 m, non déformant]
+                          ORG-hand.L  [0.182 m, non déformant]
+                            MCH-hand_tweak.L  [0.023 m, non déformant]
+                              hand_tweak.L  [0.045 m, non déformant]
+                          MCH-forearm_tweak.L  [0.033 m, non déformant]
+                            forearm_tweak.L  [0.065 m, non déformant]
+                          MCH-forearm_tweak.L.001  [0.033 m, non déformant]
+                            forearm_tweak.L.001  [0.065 m, non déformant]
+                        MCH-upper_arm_tweak.L.001  [0.045 m, non déformant]
+                          upper_arm_tweak.L.001  [0.089 m, non déformant]
+                      DEF-shoulder.L  [0.175 m]
+                      MCH-upper_arm_parent.L  [0.089 m, non déformant]
+                        MCH-upper_arm_parent_socket.L  [0.030 m, non déformant]
+                          upper_arm_parent.L  [0.089 m, non déformant]
+                        upper_arm_fk.L  [0.357 m, non déformant]
+                          forearm_fk.L  [0.262 m, non déformant]
+                            MCH-hand_fk.L  [0.045 m, non déformant]
+                              hand_fk.L  [0.182 m, non déformant]
+                        upper_arm_ik.L  [0.357 m, non déformant]
+                          MCH-forearm_ik.L  [0.262 m, non déformant]
+                        MCH-upper_arm_ik_stretch.L  [0.610 m, non déformant]
+                      MCH-upper_arm_tweak.L  [0.045 m, non déformant]
+                        upper_arm_tweak.L  [0.089 m, non déformant]
+                      DEF-upper_arm.L  [0.178 m]
+                        DEF-upper_arm.L.001  [0.178 m]
+                          DEF-forearm.L  [0.131 m]
+                            DEF-forearm.L.001  [0.131 m]
+                              DEF-hand.L  [0.182 m]
+                    ORG-shoulder.R  [0.175 m, non déformant]
+                      ORG-upper_arm.R  [0.357 m, non déformant]
+                        ORG-forearm.R  [0.262 m, non déformant]
+                          ORG-hand.R  [0.182 m, non déformant]
+                            MCH-hand_tweak.R  [0.023 m, non déformant]
+    ... (68 autres lignes, voir le .json)
+------------------------------------------------------------------------
+MAILLAGE « Antoine » : 836 sommets, 35 groupes de sommets, 0 shape keys, modificateurs ['ARMATURE→rig'], dimensions (1.99, 1.99, 0.37) m, parent rig
+MAILLAGE « Cube.001 » : 76 sommets, 0 groupes de sommets, 0 shape keys, modificateurs ['MIRROR'], dimensions (0.15, 0.19, 0.02) m, parent rig
+MAILLAGE « Cylinder.001 » : 16 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.1, 0.08, 0.03) m, parent rig
+MAILLAGE « Cylinder.002 » : 16 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.12, 0.08, 0.03) m, parent rig
+MAILLAGE « Plane.001 » : 40 sommets, 0 groupes de sommets, 0 shape keys, modificateurs ['MIRROR'], dimensions (0.13, 0.05, 0.0) m, parent Cube.001
+MAILLAGE « WGT-rig_breast.L » : 32 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.13, 0.0, 0.13) m, parent WGTS_rig
+MAILLAGE « WGT-rig_breast.R » : 32 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.13, 0.0, 0.13) m, parent WGTS_rig
+MAILLAGE « WGT-rig_chest » : 32 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.44, 0.2, 0.44) m, parent WGTS_rig
+MAILLAGE « WGT-rig_foot_fk.L » : 32 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.09, 0.0, 0.09) m, parent WGTS_rig
+MAILLAGE « WGT-rig_foot_fk.R » : 32 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.09, 0.0, 0.09) m, parent WGTS_rig
+MAILLAGE « WGT-rig_foot_heel_ik.L » : 52 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.06, 0.01, 0.06) m, parent WGTS_rig
+MAILLAGE « WGT-rig_foot_heel_ik.R » : 52 sommets, 0 groupes de sommets, 0 shape keys, modificateurs aucun, dimensions (0.06, 0.01, 0.06) m, parent WGTS_rig
+... 72 autres maillages
+========================================================================

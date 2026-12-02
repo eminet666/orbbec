@@ -5,9 +5,10 @@ npz_to_model.py - Transfère le mouvement d'un squelette nettoyé (.npz) sur un 
 
   blender.exe --background --python npz_to_model.py -- NOM_clean.npz --model Y_Bot.fbx [--out X.blend] [--fbx] [--glb]
 
-Options : --person N | --lift M (relève la scène, recale le sol) | --no-scale (garde la taille du danseur pour la
+Options : --hand-scale K | --foot-scale K (échelle des mains / pieds du modèle) | --person N | --lift M (relève la scène, recale le sol) | --no-scale (garde la taille du danseur pour la
           translation : par défaut, translation mise à l'échelle de la taille du modèle) | --out | --fbx | --glb
 
+Profils : Mixamo, metarig Rigify (hips/spine/chest...) et rig Rigify GÉNÉRÉ (os DEF-*, voir rigify_def.py).
 Os pilotés : Hips, Spine, Spine1, Spine2, Neck, Head, Shoulder/Arm/ForeArm/Hand, UpLeg/Leg/Foot/ToeBase (G et D),
 préfixe éventuel (mixamorig:) détecté automatiquement. Doigts, HeadTop_End, Toe_End : au repos.
 Membres : direction de chaque os = celle du danseur (taille du MODÈLE conservée). Tronc/cou/tête : posture naturelle du
@@ -20,6 +21,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rigmotion as rm
+import rigify_def as rd
 
 # ---------------------------------------------------------------------------------------------- profils d'os
 # Pour chaque os de rigmotion.NAMES : nom de l'os du modèle (None = le modèle n'a pas cet os) et ce qui définit sa queue :
@@ -50,12 +52,14 @@ def detect_profile(bones, wanted):
         return "mixamo", mixamo_profile(next(n for n in names if n.endswith("Hips"))[:-4])
     if wanted in ("rigify", "auto") and {"hips", "thigh.L", "upper_arm.L", "head"} <= names:
         return "rigify", rigify_profile()
+    if wanted in ("rigify_def", "auto") and rd.matches(names):
+        return "rigify_def", rd.profile()
     raise SystemExit("Modèle non reconnu (ni Mixamo ni Rigify). Os présents : " + ", ".join(sorted(names)[:60]) + " ... -> voir l'étape « correspondance personnalisée »")
 
 
 def parse():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = dict(npz=None, model=None, out=None, person=0, lift=0.0, scale=True, fbx=False, glb=False, name=None, profile="auto", bind=False)
+    a = dict(npz=None, model=None, out=None, person=0, lift=0.0, scale=True, fbx=False, glb=False, name=None, profile="auto", bind=False, hand=1.0, foot=1.0)
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -63,6 +67,8 @@ def parse():
             a[k[2:]] = argv[i + 1]; i += 2
         elif k == "--person":
             a["person"] = int(argv[i + 1]); i += 2
+        elif k in ("--hand-scale", "--foot-scale"):
+            a["hand" if k == "--hand-scale" else "foot"] = float(argv[i + 1]); i += 2
         elif k == "--lift":
             a["lift"] = float(argv[i + 1]); i += 2
         elif k == "--no-scale":
@@ -111,6 +117,9 @@ def main():
             err = str(ex)
     if arm is None:
         raise SystemExit(err)
+    if pname == "rigify_def":      # rig Rigify généré : on ne garde que les os DEF-* (hiérarchie propre, sans contraintes)
+        rd.simplify(arm)
+        rd.clean_scene(arm)
     bones = arm.data.bones
     missing = sorted({v for n, (bn, tl) in prof.items() if bn for v in (bn, tl[1] if tl else None) if v and v not in bones})
     if missing:
@@ -161,6 +170,13 @@ def main():
     root = prof["Hips"][0]
     Rroot = rest_rot["Hips"]
     loc = np.array([(to_arm(p) - head_arm("Hips")) @ Rroot for p in p_world])
+    if pname == "rigify_def":
+        # L'os Hips de ce rig commence sous les articulations des hanches : c'est leur milieu (le « bassin » du danseur)
+        # qui doit suivre la capture. Position rejouée = tête + loc·Rr^T + (Rr·Q·Rr^T)·décalage.
+        off = 0.5 * (head_arm("LeftUpLeg") + head_arm("RightUpLeg")) - head_arm("Hips")
+        M = Rroot @ rm.quat_to_mat(res["quats"]["Hips"]) @ Rroot.T
+        loc = np.array([(to_arm(p) - head_arm("Hips") - M[i] @ off) @ Rroot for i, p in enumerate(p_world)])
+        print(f"Racine : os Hips décalé de {np.linalg.norm(off) * 100:.1f} cm sous les hanches -> compensé")
 
     # contraintes d'os (IK, copie de rotation...) : elles corrigeraient la pose calculée ; on les désactive (non destructif : « mute »)
     n_con = 0
@@ -189,6 +205,16 @@ def main():
             pb.keyframe_insert("rotation_quaternion", frame=i + 1)
         arm.pose.bones[root].location = Vector(loc[i])
         arm.pose.bones[root].keyframe_insert("location", frame=i + 1)
+    # échelle des mains / pieds du modèle (mains et pieds souvent surdimensionnés sur les personnages stylisés)
+    for part, val in (("Hand", a["hand"]), ("Foot", a["foot"])):
+        if abs(val - 1.0) > 1e-6:
+            for S in ("Left", "Right"):
+                if S + part in present:
+                    pb = arm.pose.bones[prof[S + part][0]]
+                    pb.scale = (val, val, val)
+                    pb.keyframe_insert("scale", frame=1)
+                    pb.keyframe_insert("scale", frame=T)
+            print(f"Échelle {'des mains' if part == 'Hand' else 'des pieds'} : x{val:.2f}")
     bpy.ops.object.mode_set(mode="OBJECT")
     if arm.animation_data and arm.animation_data.action:
         arm.animation_data.action.name = f"{stem}_Action"
