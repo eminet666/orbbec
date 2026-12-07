@@ -1,0 +1,20 @@
+Prompts
+
+En-tête commun (à coller en premier dans chaque conversation) :
+
+Projet Orbbec Studio v0.7.0 (Tkinter, Python 3.12, Windows, Blender 5.0 en arrière-plan). Je joins CONTRAT.md et les fichiers de la partie. Règles : réponses concises, une modification à la fois, uniquement les fichiers modifiés (complets, avec chemin). Ne modifie que les fichiers de ma liste. Si un fichier partagé (theme, widgets, runner, paths, context, app) doit changer, signale-le en une ligne sans le modifier. Un clic = une étape, aucun enchaînement automatique. Tout nouvel outil est un script autonome testé par outils\selftest_onglets.py.
+
+P :
+Partie Préparation : rends les onglets indépendants. 1) Liste unique MODULES pour l'enregistrement des onglets. 2) ScriptRunner.launch(script, args, on_success=None, on_done=None, env=None) ; on_done(rc, lignes) est appelé même en cas d'échec, et env remplace l'os.environ copié à l'import. 3) paths.py : DIR_EXPORTS_BVH, DIR_MODELS. 4) Clé bvh dans le contexte. 5) selftest découpé par onglet. 6) Rédige CONTRAT.md. Objectif complémentaire : …
+
+D :
+Partie Design, sans aucun changement fonctionnel. Bandeau d'étapes ① .bag → ② Brut → ③ Nettoyé → ④ Export (état seul : ✔ ○ ⚙ ⚠, pastilles cliquables qui changent d'onglet, rien ne se lance). Widget Collapsible pour les options avancées. Widget carte verdict (vert/orange/rouge, 3 lignes). Onglet 0 réduit aux boutons de dossiers et au dernier export. Console moins envahissante. Objectif complémentaire : …
+
+B :
+Partie Extraction/Nettoyage (onglet 2). Objectif : améliorer la qualité du squelette quand les images sont médiocres. Utilise Collapsible pour les options avancées et la carte verdict pour le résultat de check_capture. Retire le bouton « Extraire + Nettoyer ». Objectif complémentaire : …
+
+C :
+Partie Rig/Export (onglet 4). Objectif : fiabiliser le parentage avec un modèle externe (Mixamo, Rigify perso) et exporter les BVH vers exports\bvh. Passe ORBBEC_PITCH par env=. Options avancées repliées. Objectif complémentaire : …
+
+E :
+Partie Nuages de points (onglet 3). Crée le module et les scripts autonomes : .bag → nuage isolé du décor (.txt / .npz), puis maillage (.obj / .glb / .fbx), chacun testé par le selftest. Objectif complémentaire : …

@@ -5,7 +5,7 @@ npz_to_model.py - Transfère le mouvement d'un squelette nettoyé (.npz) sur un 
 
   blender.exe --background --python npz_to_model.py -- NOM_clean.npz --model Y_Bot.fbx [--out X.blend] [--fbx] [--glb]
 
-Options : --hand-scale K | --foot-scale K (échelle des mains / pieds du modèle) | --person N | --lift M (relève la scène, recale le sol) | --no-scale (garde la taille du danseur pour la
+Options : --pitch DEG|auto, --leg-pitch DEG|auto (redresse l'inclinaison avant-arrière du haut du corps / des jambes) | --hand-scale K | --foot-scale K (échelle des mains / pieds du modèle) | --person N | --lift M (relève la scène, recale le sol) | --no-scale (garde la taille du danseur pour la
           translation : par défaut, translation mise à l'échelle de la taille du modèle) | --out | --fbx | --glb
 
 Profils : Mixamo, metarig Rigify (hips/spine/chest...) et rig Rigify GÉNÉRÉ (os DEF-*, voir rigify_def.py).
@@ -59,7 +59,7 @@ def detect_profile(bones, wanted):
 
 def parse():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = dict(npz=None, model=None, out=None, person=0, lift=0.0, scale=True, fbx=False, glb=False, name=None, profile="auto", bind=False, hand=1.0, foot=1.0)
+    a = dict(npz=None, model=None, out=None, person=0, lift=0.0, scale=True, fbx=False, glb=False, name=None, profile="auto", bind=False, hand=1.0, foot=1.0, pitch=None, leg_pitch=None)
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -67,6 +67,8 @@ def parse():
             a[k[2:]] = argv[i + 1]; i += 2
         elif k == "--person":
             a["person"] = int(argv[i + 1]); i += 2
+        elif k in ("--pitch", "--leg-pitch"):
+            a["pitch" if k == "--pitch" else "leg_pitch"] = argv[i + 1]; i += 2
         elif k in ("--hand-scale", "--foot-scale"):
             a["hand" if k == "--hand-scale" else "foot"] = float(argv[i + 1]); i += 2
         elif k == "--lift":
@@ -80,6 +82,24 @@ def parse():
     if not a["npz"] or not a["model"]:
         raise SystemExit("Usage : ... -- fichier_clean.npz --model MODELE.fbx|.blend [--out X.blend] [--fbx] [--glb]")
     return a
+
+
+def binding_state(o, arm, bone_names):
+    """État d'un maillage vis-à-vis de l'armature : (libellé, ok). Sans poids = accessoire rigide (lunettes...) : il doit suivre un os par parenté."""
+    mods = [m for m in o.modifiers if m.type == "ARMATURE" and m.object == arm]
+    cov = len({g.name for g in o.vertex_groups} & bone_names)
+    if mods and cov:
+        return "lié à l'armature", True
+    if not o.vertex_groups:
+        top = o
+        while top.parent is not None and top.parent is not arm:
+            top = top.parent
+        if top.parent is arm and top.parent_type == "BONE" and top.parent_bone in bone_names:
+            return f"accessoire rigide fixé à l'os {top.parent_bone} (suit le mouvement, non déformé)", True
+        if top.parent is arm:
+            return "accessoire enfant de l'objet armature, PAS d'un os : ne suivra pas le mouvement des os", False
+        return "NON LIÉ : objet libre, ne suivra pas l'animation", False
+    return "NON LIÉ (modificateur Armature absent ou aucun groupe de sommets nommé comme un os)", False
 
 
 def np3(m):
@@ -151,12 +171,11 @@ def main():
     for o in bpy.data.objects:
         if o.type != "MESH":
             continue
-        mods = [m for m in o.modifiers if m.type == "ARMATURE" and m.object == arm]
         cov = len({g.name for g in o.vertex_groups} & bone_names)
-        state = "lié à l'armature" if mods and cov else "NON LIÉ (modificateur Armature absent ou aucun groupe de sommets nommé comme un os)"
+        state, _ = binding_state(o, arm, bone_names)
         print(f"  maillage « {o.name} » : {len(o.data.vertices)} sommets, {cov}/{len(o.vertex_groups)} groupes = os -> {state}")
 
-    J, t, fps, good, info = rm.prepare(a["npz"], a["person"])
+    J, t, fps, good, info = rm.prepare(a["npz"], a["person"], pitch=a["pitch"], leg_pitch=a["leg_pitch"])
     J[..., 2] += a["lift"]
     T = len(J)
     res = rm.retarget(J, ends_world, rest_rot, W=Wrot, fps=fps)

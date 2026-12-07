@@ -31,6 +31,8 @@ DIR_EXPORTS_BLEND = os.path.join(PROJETS_DIR, "exports", "blend")
 DIR_EXPORTS_FBX = os.path.join(PROJETS_DIR, "exports", "fbx")
 DIR_EXPORTS_GLB = os.path.join(PROJETS_DIR, "exports", "glb")
 DIR_EXPORTS_OBJ = os.path.join(PROJETS_DIR, "exports", "obj")
+DIR_EXPORTS_BVH = os.path.join(PROJETS_DIR, "exports", "bvh")
+DIR_MODELS = os.path.join(PROJETS_DIR, "assets", "3Dmodels")     # modèles riggés (Y_Bot, Rigify perso...)
 DIR_ARCHIVES = os.path.join(PROJETS_DIR, "archives")
 
 ALL_PROJECT_DIRS = [
@@ -41,6 +43,8 @@ ALL_PROJECT_DIRS = [
     ("exports\\fbx", DIR_EXPORTS_FBX, "Animations FBX (Unity / Unreal / TouchDesigner)"),
     ("exports\\glb", DIR_EXPORTS_GLB, "Modèles glTF 2.0 binaires (.glb)"),
     ("exports\\obj", DIR_EXPORTS_OBJ, "Maillages statiques Wavefront (.obj)"),
+    ("exports\\bvh", DIR_EXPORTS_BVH, "Mouvements BVH (outil mocap externe)"),
+    ("assets\\3Dmodels", DIR_MODELS, "Modèles 3D riggés (.fbx / .blend)"),
     ("scripts", SCRIPT_DIR, "Scripts Python du pipeline Orbbec"),
     ("archives", DIR_ARCHIVES, "Guides, tutoriels (.md / .pdf) et sauvegardes"),
 ]

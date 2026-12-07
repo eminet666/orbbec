@@ -32,7 +32,7 @@ def extract_skeleton(bag_path, out_path=None, detector="mediapipe", start: float
                      max_persons: int = 1, models_dir=None, yolo_model: str = "yolo11m.pt",
                      yolo_conf: float = 0.5, device: str = "auto", estimate_floor: bool = True,
                      preview=None, progress=None, cancel=None, detector_obj=None, camera_height=None,
-                     detect_floor: bool = False) -> Path:
+                     detect_floor: bool = False, rigid_fit: bool = False) -> Path:
     """
     progress(i, n, message) est appelée régulièrement ; cancel.is_set() permet d'interrompre.
     detector_obj : détecteur déjà construit (tests) ; sinon créé selon `detector` ('mediapipe' | 'yolo').
@@ -59,7 +59,7 @@ def extract_skeleton(bag_path, out_path=None, detector="mediapipe", start: float
             max_persons = 1
     det_name = getattr(detector_obj, "name", detector)
     if out_path is None:
-        out_path = here.parent / "captures" / "npx" / f"skeleton_3d_{Path(bag_path).stem}_{det_name}.npz"
+        out_path = here.parent / "captures" / "npx" / f"skeleton_3d_{Path(bag_path).stem}_{det_name}{'_rigid' if rigid_fit else ''}.npz"
     out_path = Path(out_path)
 
     fps = info.streams["depth"].fps or 30.0
@@ -92,7 +92,7 @@ def extract_skeleton(bag_path, out_path=None, detector="mediapipe", start: float
             detections = detector_obj.detect(und, fr.t)
             frame_res, frame_obs = {}, {}
             for d in detections:
-                joints, conf, mode, meas = lift_person(d.lm_px, d.vis, d.world, zmap, DEPTH_SCALE, intr)
+                joints, conf, mode, meas = lift_person(d.lm_px, d.vis, d.world, zmap, DEPTH_SCALE, intr, rigid_fit=rigid_fit)
                 if mode == 2:
                     continue
                 frame_res[d.track_id] = (joints, conf, mode, d, meas)
@@ -188,7 +188,7 @@ def extract_skeleton(bag_path, out_path=None, detector="mediapipe", start: float
         source_bag=str(bag_path), detector=det_name,
         params=dict(start=start, end=end, step=step, max_persons=max_persons, yolo_model=yolo_model,
                     yolo_conf=yolo_conf, floor_inlier_fraction=round(float(frac), 4),
-                    camera_height_given=camera_height, camera_height_m=round(float(plane[3]), 3), pipeline_version=PIPELINE_VERSION, raw_tracks=rep["n_raw"], dropped_tracks=[list(map(str, d)) for d in rep["dropped"]],
+                    camera_height_given=camera_height, rigid_fit=bool(rigid_fit), camera_height_m=round(float(plane[3]), 3), pipeline_version=PIPELINE_VERSION, raw_tracks=rep["n_raw"], dropped_tracks=[list(map(str, d)) for d in rep["dropped"]],
                     frames_without_color=n_nocolor, frames_depth_by_size=int(n_nodepth_person)),
     )
     # t relatif à la 1re trame traitée ; t_offset = instant de cette trame dans le .bag

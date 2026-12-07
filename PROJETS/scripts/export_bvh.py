@@ -12,6 +12,8 @@ en plus 3 translations. Fréquence = celle du .npz.
 
 Options : --person N | --units cm|m (défaut cm, comme Mixamo) | --axes yup|zup (défaut yup : Y haut, le personnage regarde +Z,
 sa gauche est +X, comme Mixamo/Unity) | --lift M (relève le personnage) | --smooth S (lissage des rotations, secondes ; 0 = aucun)
+| --pitch DEG|auto, --leg-pitch DEG|auto (redresse l'inclinaison avant-arrière du haut du corps / des jambes)
+| --no-trim (garde les trames de début/fin sans danseur fiable ; sinon elles sont retirées)
 | -o fichier.bvh (défaut : exports\\bvh\\<nom>.bvh).
 """
 import argparse, os, sys
@@ -49,6 +51,9 @@ def euler_to_mat(deg):
     R[:, 1, 0], R[:, 1, 1], R[:, 1, 2] = sa * cc + ca * sb * sc, ca * cb, sa * sc - ca * sb * cc
     R[:, 2, 0], R[:, 2, 1], R[:, 2, 2] = -cb * sc, sb, cb * cc
     return R
+
+
+lean_deg, level_pose = rm.lean_deg, rm.level_pose      # redressement : voir rigmotion.py
 
 
 def build(J, fps, smooth=0.05):
@@ -118,12 +123,32 @@ def main() -> int:
     ap.add_argument("--axes", choices=["yup", "zup"], default="yup")
     ap.add_argument("--lift", type=float, default=0.0, help="Relève le personnage (m)")
     ap.add_argument("--smooth", type=float, default=0.05, help="Lissage des rotations (s), 0 = aucun")
+    ap.add_argument("--pitch", default=None, help="Redresse le haut du corps : degrés d'inclinaison avant à retirer, ou 'auto' (médiane du clip)")
+    ap.add_argument("--leg-pitch", default=None, help="Idem pour les jambes (degrés ou 'auto')")
+    ap.add_argument("--no-trim", action="store_true", help="Garder aussi les trames de début/fin où le danseur est absent ou non fiable")
     a = ap.parse_args()
     if not os.path.isfile(a.npz):
         print(f"Erreur : fichier introuvable -> {a.npz}")
         return 1
-    J, t, fps, good, info = rm.prepare(a.npz, a.person)
+    J, t, fps, good, info = rm.prepare(a.npz, a.person, pitch=False, leg_pitch=False)   # redressement fait ici, après recadrage
     J[..., 2] += a.lift
+    if not a.no_trim:       # début/fin sans danseur fiable : la pose y est seulement recopiée, on les retire
+        g = np.asarray(good, bool)
+        i0, i1 = int(np.argmax(g)), len(g) - 1 - int(np.argmax(g[::-1]))
+        J = J[i0:i1 + 1]
+        print(f"Recadrage : trames {i0} à {i1} conservées ({i0} retirées au début, {len(g) - 1 - i1} à la fin : danseur absent ou non fiable)")
+    g_all = np.asarray(good, bool)
+    if not a.no_trim:
+        g_all = g_all[i0:i1 + 1]
+    if a.pitch is not None or a.leg_pitch is not None:
+        conv = lambda v: None if v is None else ("auto" if v == "auto" else float(v.replace(",", ".")))
+        before = {k: float(np.median(lean_deg(J, k)[g_all])) for k in ("trunk", "legs")}
+        J, applied = level_pose(J, g_all, conv(a.pitch), conv(a.leg_pitch))
+        after = {k: float(np.median(lean_deg(J, k)[g_all])) for k in ("trunk", "legs")}
+        names = {"trunk": "haut du corps", "legs": "jambes"}
+        for k in ("trunk", "legs"):
+            if k in applied:
+                print(f"Inclinaison avant {names[k]} : {before[k]:+.1f}° -> {after[k]:+.1f}° (correction {applied[k]:+.1f}°)")
     data = build(J, fps, a.smooth)
     stem = os.path.splitext(os.path.basename(a.npz))[0].replace("_clean", "")
     out = a.output or os.path.join(HERE, "..", "exports", "bvh", f"{stem}.bvh")

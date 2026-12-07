@@ -1,9 +1,10 @@
-"""Fenêtre principale : en-tête, onglets (un module par onglet), console."""
+"""Fenêtre principale : en-tête, bandeau d'étapes, onglets (un module par onglet), console."""
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 from .context import Context
 from .paths import ensure_project_folders
+from .pipeline_bar import PipelineBar
 from .runner import ScriptRunner
 from .theme import BTN_RED, C_BG_CARD, C_BG_MAIN, C_TEXT, C_TEXT_DIM, StudioButton, setup_styles
 
@@ -24,6 +25,8 @@ class StudioApp(tk.Tk):
         self.var_status = tk.StringVar(value="● Prêt")
 
         self._build_header()
+        self.bar = PipelineBar(self, self.ctx, self.select_title)      # lit ctx.runner à la demande
+        self.bar.pack(fill=tk.X, padx=10, pady=(8, 2))
         self._build_console()          # packé en bas avant le notebook (side=BOTTOM)
         self.notebook = ttk.Notebook(self)
         self.notebook.pack(fill=tk.BOTH, expand=True, padx=10, pady=(4, 6))
@@ -40,6 +43,13 @@ class StudioApp(tk.Tk):
 
     def select(self, index: int):
         self.notebook.select(index)
+
+    def select_title(self, prefix: str):
+        """Ouvre le premier onglet dont le titre commence par prefix (ex. « 2. »)."""
+        for i, m in enumerate(self.modules):
+            if m.title.startswith(prefix):
+                self.select(i)
+                return
 
     def _tab_changed(self, _evt):
         idx = self.notebook.index(self.notebook.select())

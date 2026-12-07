@@ -19,7 +19,7 @@ from ..widgets import FilePicker, require_file
 
 
 class CloudModule(Module):
-    title = "3. Point Cloud (.obj / .glb / .fbx)"
+    title = "4. Point Cloud (.obj / .glb / .fbx)"
 
     def build(self, parent):
         self.scroll = ScrollArea(parent, parent["bg"])          # contenu plus haut que la fenêtre : défilement

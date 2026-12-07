@@ -548,6 +548,70 @@ def separate_arms(out, valid, L, min_elbow=None, min_wrist=None):
     return out, n
 
 
+TRUNK_BIAS_MIN_FRAMES, TRUNK_BIAS_MAX_DEG, TRUNK_BIAS_SIGMA = 15, 30.0, 3.0
+UPPER_JOINTS = list(range(23))                 # tête, bras, mains (le bassin et les jambes ne bougent pas)
+
+
+def _vertical_basis(up):
+    """(u, f) : verticale (haut) et axe horizontal « profondeur » (u x X_caméra ; = +Z caméra pour une caméra de niveau)."""
+    u = _unit(np.asarray(up, np.float64))
+    x = np.array([1.0, 0.0, 0.0])
+    x = _unit(x - (x @ u) * u)
+    return u, _unit(np.cross(u, x))
+
+
+def _lean_toward_camera(v, u, f):
+    """Inclinaison (deg) de vecteurs (T,3) dans le plan (u, f) : + = le haut penche vers la caméra."""
+    return np.degrees(np.arctan2(-(v @ f), v @ u))
+
+
+def correct_trunk_bias(Jp, measured, valid, up, sigma=None):
+    """Corrige le BIAIS D'INCLINAISON du tronc dû à l'estimation de la profondeur des hanches.
+    Quand la profondeur des hanches est seulement estimée (vêtement sombre, soleil), le tronc penche en moyenne
+    de plusieurs degrés de trop ; quand elle est MESURÉE, le tronc est correct. Le clip lui-même fournit la référence :
+    biais = inclinaison médiane des trames « hanches estimées » - celle des trames « hanches mesurées ». On le retire,
+    par rotation du haut du corps autour du bassin, avec un poids qui dépend du nombre de hanches mesurées par trame
+    (1, 0,5 ou 0) et qui est lissé dans le temps : pas de saut quand les hanches redeviennent mesurées. Sans référence (moins de 15 trames de chaque sorte), rien n'est modifié.
+    Renvoie (Jp corrigé, dict de rapport)."""
+    sigma = TRUNK_BIAS_SIGMA if sigma is None else sigma
+    if measured is None:
+        return Jp, {"status": "champ 'measured' absent"}
+    u, f = _vertical_basis(up)
+    S, H = 0.5 * (Jp[:, 11] + Jp[:, 12]), 0.5 * (Jp[:, 23] + Jp[:, 24])
+    ok = valid & np.all(np.isfinite(S), axis=1) & np.all(np.isfinite(H), axis=1)
+    lean = np.full(len(Jp), np.nan)
+    lean[ok] = _lean_toward_camera((S - H)[ok], u, f)
+    shm = measured[:, 11] & measured[:, 12]
+    hip_m = ok & shm & measured[:, 23] & measured[:, 24]
+    hip_e = ok & shm & ~(measured[:, 23] | measured[:, 24])
+    rep = {"frames_hips_measured": int(hip_m.sum()), "frames_hips_estimated": int(hip_e.sum())}
+    if hip_m.sum() < TRUNK_BIAS_MIN_FRAMES or hip_e.sum() < TRUNK_BIAS_MIN_FRAMES:
+        rep["status"] = "pas de référence (hanches mesurées ou estimées sur moins de %d trames)" % TRUNK_BIAS_MIN_FRAMES
+        return Jp, rep
+    est, mea = float(np.median(lean[hip_e])), float(np.median(lean[hip_m]))
+    delta = float(np.clip(est - mea, -TRUNK_BIAS_MAX_DEG, TRUNK_BIAS_MAX_DEG))
+    # poids de la correction : 1 si aucune hanche n'est mesurée, 0,5 si une seule, 0 si les deux ; lissé dans le temps
+    # (un poids qui bascule d'une trame à l'autre ferait sauter le tronc)
+    w = 1.0 - 0.5 * (measured[:, 23].astype(float) + measured[:, 24].astype(float))
+    k = np.arange(-int(3 * sigma), int(3 * sigma) + 1)
+    g = np.exp(-0.5 * (k / sigma) ** 2)
+    g /= g.sum()
+    w = np.convolve(np.pad(np.where(ok, w, 0.0), len(k) // 2, mode="edge"), g, mode="valid")
+    w = np.where(ok, np.clip(w, 0.0, 1.0), 0.0)
+    th = np.radians(delta * w)
+    out = Jp.copy()
+    idx = UPPER_JOINTS
+    p = Jp[:, idx] - H[:, None, :]
+    a, b = p @ u, p @ f
+    c, s_ = np.cos(th)[:, None], np.sin(th)[:, None]
+    a2, b2 = a * c - b * s_, a * s_ + b * c
+    new = H[:, None, :] + p + (a2 - a)[..., None] * u + (b2 - b)[..., None] * f
+    out[:, idx] = np.where(ok[:, None, None], new, Jp[:, idx])
+    rep.update(status="corrigé", bias_deg=round(delta, 1), lean_hips_estimated=round(est, 1), lean_hips_measured=round(mea, 1),
+               frames_corrected=int((w > 0.5).sum()))
+    return out, rep
+
+
 def project_bones(J, valid, L, reliable=None, Wd=None, floor=None):
     """Squelette à longueurs constantes, de la racine vers les extrémités. Pour une articulation dont la
     profondeur est fiable (`reliable`), on garde la direction mesurée en 3D ; sinon on la place sur son rayon de
@@ -660,8 +724,8 @@ def clean_sequence(seq: SkeletonSequence, cutoff_scale: float = 1.0, min_key: in
                    min_inside: int = 12,
                    use_tpose: bool = True, max_gap_s: float = 0.25, plausibility: bool = True,
                    t_start: float | None = None, t_end: float | None = None, between_tposes: bool = False,
-                   tpose_min_s: float = 0.6):
-    """Renvoie (SkeletonSequence nettoyée, rapport dict)."""
+                   tpose_min_s: float = 0.6, z_min: float | None = None):
+    """Renvoie (SkeletonSequence nettoyée, rapport dict). z_min : trames écartées si les hanches sont plus près (m)."""
     fps = seq.fps
     out = copy.deepcopy(seq)
     intr, size = tuple(seq.intrinsics), tuple(seq.image_size)
@@ -677,13 +741,17 @@ def clean_sequence(seq: SkeletonSequence, cutoff_scale: float = 1.0, min_key: in
         # articulations clés crédibles. Un coude ou un genou caché derrière le corps a une confiance basse sans que le
         # corps soit coupé : il ne doit pas faire écarter la trame (d'où un seuil de visibilité plus bas).
         valid = pres & (inside[:, KEY].sum(1) >= min_inside) & ((C >= min_conf)[:, KEY].sum(1) >= min_key)
+        zh = 0.5 * (J[:, 23, 2] + J[:, 24, 2])           # distance des hanches : trop près = corps sorti du champ (aberrant)
+        too_close = (pres & (zh < z_min)) if z_min else np.zeros(len(valid), bool)
+        valid = valid & ~too_close
         keep = np.ones(len(valid), bool)                 # intervalle à conserver : appliqué APRÈS le lissage
         if t_start is not None:                          # (pas d'effet de bord aux limites de l'intervalle)
             keep &= seq.t >= t_start
         if t_end is not None:
             keep &= seq.t <= t_end
         rp = {"id": int(seq.person_ids[p]), "frames_present": int(pres.sum()),
-              "frames_low_confidence": int((pres & ~valid).sum()), "frames_implausible": 0}
+              "frames_low_confidence": int((pres & ~valid).sum()), "frames_implausible": 0,
+              "frames_too_close": int(too_close.sum())}
         if valid.sum() < 10:
             out.present[:, p] = False
             out.joints[:, p] = np.nan
@@ -731,6 +799,16 @@ def clean_sequence(seq: SkeletonSequence, cutoff_scale: float = 1.0, min_key: in
                 rp["crop_between_tposes_s"] = None
         valid_out = valid_out & keep
         Jp = np.where(valid_out[:, None, None], Jp, np.nan)
+        up_v = seq.up_vector if np.all(np.isfinite(seq.up_vector)) else np.array([0.0, -1.0, 0.0])
+        Jp, tb = correct_trunk_bias(Jp, seq.measured[:, p] if seq.measured is not None else None, valid_out, up_v)
+        rp["trunk_bias"] = tb
+        if tb.get("status") == "corrigé":
+            print(f"  [tronc] biais d'inclinaison dû à l'estimation des hanches : {tb['bias_deg']:+.1f}° "
+                  f"(tronc {tb['lean_hips_estimated']:+.1f}° hanches estimées / {tb['lean_hips_measured']:+.1f}° hanches mesurées, "
+                  f"référence {tb['frames_hips_measured']} trames) -> retiré sur {tb['frames_corrected']} trames")
+        elif tb.get("frames_hips_estimated", 0) >= TRUNK_BIAS_MIN_FRAMES:
+            print(f"  [tronc] hanches estimées sur {tb['frames_hips_estimated']} trames, {tb['status']} : tronc non corrigé "
+                  f"(voir diagnose_lean.py et --pitch)")
         rp["frames_partial"] = rp["frames_low_confidence"] + rp["frames_implausible"]
         if r.get("axis_signs") is not None:
             rp["mediapipe_axis_signs"] = [int(x) for x in r["axis_signs"]]

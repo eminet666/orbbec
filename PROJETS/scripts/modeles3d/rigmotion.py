@@ -395,13 +395,63 @@ def smooth_extremities(J, fps, median=5, sigma_s=0.06):
     return J
 
 
-def prepare(path, person=0, height=None):
-    """Fichier nettoyé -> (J monde complété (T,33,3), t, fps, trames valides, dict d'infos)."""
+UPPER = list(range(23))                       # tête, bras, mains
+LEGS = [25, 26, 27, 28, 29, 30, 31, 32]       # genoux, chevilles, talons, orteils
+
+
+def lean_deg(J, which):
+    """Inclinaison avant-arrière (deg) autour de l'axe X du monde, par trame : + = haut du segment vers l'avant (-Y)."""
+    pel = 0.5 * (J[:, 23] + J[:, 24])
+    u = 0.5 * (J[:, 11] + J[:, 12]) - pel if which == "trunk" else pel - 0.5 * (J[:, 25] + J[:, 26])
+    return np.degrees(np.arctan2(-u[:, 1], u[:, 2]))
+
+
+def level_pose(J, good, trunk=None, legs=None):
+    """Redresse la capture autour de l'axe X du monde, par rapport au bassin : haut du corps (tronc, tête, bras) et jambes
+    séparément. Valeur = degrés d'inclinaison avant à retirer, ou 'auto' = médiane sur les trames fiables (la posture moyenne
+    est supposée verticale). Le bassin garde sa trajectoire ; les pieds sont ensuite reposés sur le sol."""
+    J = J.copy()
+    pel = 0.5 * (J[:, 23] + J[:, 24])
+    applied = {}
+    for name, idx, val in (("trunk", UPPER, trunk), ("legs", LEGS, legs)):
+        if val is None:
+            continue
+        th = float(np.median(lean_deg(J, name)[good])) if val == "auto" else float(val)
+        beta = np.radians(-th)
+        R = np.array([[1, 0, 0], [0, np.cos(beta), -np.sin(beta)], [0, np.sin(beta), np.cos(beta)]])
+        J[:, idx] = pel[:, None, :] + (J[:, idx] - pel[:, None, :]) @ R.T
+        applied[name] = th
+    if applied:
+        J[..., 2] -= np.percentile(J[good][:, [29, 30, 31, 32], 2].min(1), 5)
+    return J, applied
+
+
+def _level_arg(v):
+    """None / False / '' -> None (pas de correction) ; 'auto' ; sinon nombre (degrés)."""
+    if v is None or v is False or str(v).strip() == "":
+        return None
+    v = str(v).strip().lower().replace(",", ".")
+    return "auto" if v == "auto" else float(v)
+
+
+def prepare(path, person=0, height=None, pitch=None, leg_pitch=None):
+    """Fichier nettoyé -> (J monde complété (T,33,3), t, fps, trames valides, dict d'infos).
+    pitch / leg_pitch : redressement avant-arrière du haut du corps / des jambes (degrés ou 'auto') ; si None, variables
+    d'environnement ORBBEC_PITCH / ORBBEC_LEG_PITCH (positionnées par l'interface) ; False = aucune correction."""
+    import os
     s = load_clean(path)
     d = float(s["plane"][3]) if height is None else float(height)
     Jw = camera_to_world(s["joints"][:, person], s["up"], d)
     Jf, good = ffill(Jw, s["present"][:, person])
     Jf = smooth_extremities(Jf, s["fps"])
+    pt = _level_arg(os.environ.get("ORBBEC_PITCH") if pitch is None else pitch)
+    lg = _level_arg(os.environ.get("ORBBEC_LEG_PITCH") if leg_pitch is None else leg_pitch)
+    if pt is not None or lg is not None:
+        before = {k: float(np.median(lean_deg(Jf, k)[good])) for k in ("trunk", "legs")}
+        Jf, applied = level_pose(Jf, good, pt, lg)
+        for k, lab in (("trunk", "haut du corps"), ("legs", "jambes")):
+            if k in applied:
+                print(f"Redressement {lab} : inclinaison avant {before[k]:+.1f}° -> {float(np.median(lean_deg(Jf, k)[good])):+.1f}° (correction {applied[k]:+.1f}°)")
     foot_low = float(np.percentile(Jf[good][:, [27, 28, 29, 30, 31, 32], 2].min(1), 5))
     return Jf, s["t"], s["fps"], good, dict(camera_height=d, person_id=int(s["person_ids"][person]), feet_p5=foot_low, source=s["source"])
 

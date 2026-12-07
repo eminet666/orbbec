@@ -4,6 +4,7 @@ import time
 import tkinter as tk
 
 from ..bag_info import inspect_bag_metadata
+from ..file_explorer import FileExplorer
 from ..module import Module
 from ..paths import DIR_CAPTURES_BAG, find_latest_file
 from ..theme import BTN_BLUE, C_BG_SUBCARD, make_card
@@ -14,7 +15,7 @@ class BagModule(Module):
     title = "1. Captures (.bag)"
 
     def build(self, parent):
-        card = make_card(parent, "Fichier .bag", DIR_CAPTURES_BAG, padx=10, pady=(10, 6))
+        card = make_card(parent, "Fichier .bag", DIR_CAPTURES_BAG, fill=tk.BOTH, expand=True, padx=10, pady=(10, 6))
         self.var_info = tk.StringVar(value="Aucun fichier .bag sélectionné")
         self.picker = FilePicker(card, self.ctx, "bag", DIR_CAPTURES_BAG, "*.bag",
                                  filetypes=[("ROSBAG Orbbec", "*.bag"), ("Tous", "*.*")],
@@ -26,10 +27,14 @@ class BagModule(Module):
         tk.Label(info, textvariable=self.var_info, bg=C_BG_SUBCARD, fg="#38bdf8",
                  font=("Consolas", 9, "bold")).pack(anchor="w")
 
+        self.explorer = FileExplorer(card, self.ctx, "bag", DIR_CAPTURES_BAG, "*.bag", height=12)
+        self.explorer.pack(fill=tk.BOTH, expand=True, pady=(10, 0))
+
         self._update_info(self.ctx.get("bag"))
 
     def on_show(self):
         self.picker.refresh()
+        self.explorer.refresh()
         self._update_info(self.ctx.get("bag"))
 
     def _update_info(self, path: str):

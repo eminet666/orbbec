@@ -39,6 +39,8 @@ def main() -> int:
                     help="Hauteur de l'objectif au-dessus du sol (m) : prioritaire sur l'estimation par la profondeur, qui peut confondre sol et meuble")
     ap.add_argument("--detect-floor", action="store_true",
                     help="Estime le sol/plafond par RANSAC sur la profondeur (peu fiable : peut confondre sol et meuble). Défaut : caméra de niveau")
+    ap.add_argument("--rigid-fit", action="store_true",
+                    help="Profondeur prédite par ajustement d'une pose rigide (modèle 3D MediaPipe) sur les pixels 2D et la profondeur mesurée ; sortie *_rigid.npz (test)")
     ap.add_argument("--preview", nargs="?", const="auto", default=None,
                     help="Écrit une vidéo de contrôle avec le squelette superposé (.mp4)")
     a = ap.parse_args()
@@ -66,7 +68,7 @@ def main() -> int:
         out = extract_skeleton(a.bag, a.output, detector=a.detector, start=a.start, end=a.end, step=a.step,
                                max_persons=max_p, yolo_model=a.yolo_model, yolo_conf=a.conf, device=a.device,
                                estimate_floor=not a.no_floor, preview=preview, progress=progress,
-                               camera_height=a.camera_height, detect_floor=a.detect_floor)
+                               camera_height=a.camera_height, detect_floor=a.detect_floor, rigid_fit=a.rigid_fit)
     except KeyboardInterrupt:
         print("\nInterrompu.")
         return 130
