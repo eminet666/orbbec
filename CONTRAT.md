@@ -34,3 +34,28 @@ ctx.runner.spawn(script, args, on_exit=None, env=None)   # fenêtre séparée, n
 - Autonomes (ligne de commande), lancés par le runner depuis `scripts\`.
 - Tout nouveau script / toute nouvelle option : ajouter au bloc de son onglet dans `outils\selftest_onglets.py`, puis `python outils\selftest_onglets.py <onglet>`.
 - Outil mocap .bvh : application indépendante, hors de ce dépôt d'onglets.
+
+## Livraison par patch (outils\apply_patch.py)
+Chaque conversation livre UN fichier `patch_<onglet>_<AAAAMMJJ>.zip` (pas de fichiers séparés).
+- Le zip contient les fichiers modifiés, à leur chemin RELATIF à `scripts\` (ex. `modeles3d/check_model.py`) : le chemin dans le zip EST la destination. Fichiers complets, uniquement ceux de l'onglet.
+- Il contient aussi `manifest.json` : `{"name": "...", "files": [{"path": "modeles3d/x.py", "sha256": "<sha256 du fichier>"}], "delete": [], "selftest": ["rig"], "notes": "prérequis, risques"}`.
+- Fichiers partagés gelés : jamais dans le patch (`apply_patch.py` les refuse sans `--allow-shared`). Les signaler en une ligne.
+- `outils\selftest_onglets.py` est commun à tous les onglets : ne le livrer entier QUE si la conversation en a reçu la version à jour ; sinon livrer seulement le bloc de son onglet, à coller à la main.
+- `apply_patch.py` vérifie les sha256 et la syntaxe, sauvegarde les fichiers remplacés dans `_patch_backup\`, conserve les CRLF.
+
+## Commandes prêtes à copier (obligatoire dans chaque réponse de livraison)
+Chaque réponse de livraison se termine par un bloc PowerShell que l'utilisateur copie tel quel :
+- Hypothèses : `.venv312` actif, dossier courant `D:\GITHUB\eminet_orbbec\PROJETS\scripts`, zip téléchargé dans `$env:USERPROFILE\Downloads`.
+- Ordre : 1) aperçu `--dry-run`, 2) application, 3) `selftest_onglets.py <onglet>`, 4) commandes de test propres à la modification (script concerné, avec chemins relatifs à `scripts\` et noms de fichiers vus dans la conversation), 5) lancement de l'interface si le test est visuel.
+- Une commande par ligne, aucune variable à compléter. Si un chemin dépend d'un fichier inconnu, le dire en une phrase avant le bloc.
+- Sous le bloc : le résultat attendu de chaque commande, en une ligne chacune.
+
+Modèle :
+```powershell
+python outils\apply_patch.py "$env:USERPROFILE\Downloads\patch_rig_20261206.zip" --dry-run
+python outils\apply_patch.py "$env:USERPROFILE\Downloads\patch_rig_20261206.zip"
+python outils\selftest_onglets.py rig
+python modeles3d\check_model.py ..\assets\3Dmodels\Y_Bot.fbx
+python orbbec_studio.py
+```
+

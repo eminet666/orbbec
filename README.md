@@ -1,88 +1,95 @@
-## Installation Windows
-  
-### 0 _ versioning git
-Ouvrir un terminal windows : 
-- verifier si git est installé : 
-```
-git --version
-```
-- sinon télécharger git : https://git-scm.com/install/windows  
-Choisir la version **Standalone Installer : Git for Windows/x64 Setup**
-```
-git config --global user.name "Votre Nom" 
-git config --global user.email "votre.email@exemple.com"
-```
+# Orbbec Studio — Femto Bolt → mouvement 3D
 
-### 1 _ dossier PROJETS
-- cloner le dépot qui crée un dossier **orbbec**
-```
-git clone https://github.com/eminet666/orbbec.git
-```
-- L'ouvrir une nouvelle fenêtre VScode
-- File>Save Workplace as ... 
+Interface Tkinter (Python 3.12, Windows) qui transforme des captures **Orbbec Femto Bolt** (`.bag`) en mouvement 3D exploitable : squelettes, fichiers BVH, modèles animés pour Blender, Unity, Unreal, TouchDesigner ou Python.
 
-### 2 _ dossier PROJETS
-Installer le repostory github du SDK
-
-
-### 3 _ python 3.12
-Dans un terminal : 
-- Vérifier que python est installé et que la version 3.12 est bien installée : 
-```
-py -0
-```
-- Si la version 3.12 n'est pas installée, télécharger la version 3.12.7 - Oct. 1, 2024.   
-Attention, décochez Add python.exe to PATH, s'il y a déjà une version python installée.
-- Créer un environnement virtuel : 
-```
-py -3.12 -m venv .venv312
-./.venv312/Scripts/Activate.ps1
-python.exe -m pip install --upgrade pip
-```
-- si votre PC dispose d'une carte graphique GPU NVIDIA compatible (RTX.), installer pytorch et torchvision pour CUDA :  
-
-| Composant | Rôle principal | Couche technique |
-| :--- | :--- | :--- |
-| **CUDA** | Exécuter des calculs en parallèle sur un GPU NVIDIA | Matériel / Pilotes NVIDIA |
-| **PyTorch** | Créer, entraîner et exécuter des réseaux de neurones en Python | Framework de Deep Learning |
-| **torchvision** | Manipuler des images, des vidéos et des modèles visuels prêts à l'emploi | Extension spécialisée de PyTorch |
+La **capture** se fait uniquement avec *Orbbec Viewer*. L'interface travaille **hors-ligne** sur les `.bag` : elle n'accède jamais à la caméra.
 
 ```
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-```
-- Installer les dépendances python
-```
-python -m pip install -r requirements.txt
-```
-- Créer l'arborescence du projet
-```
-python makearbo.py
+Orbbec Viewer ──► .bag ──► squelette brut ──► squelette nettoyé ──► .bvh / .blend / .fbx / .glb
+ (capture)       ① bag      ② extraction        ③ nettoyage          ④ export
+                 (onglet 1)  (onglet 2)          (onglet 2)           (onglet 3)
 ```
 
-### 3 _ SDK orbbec
-- Installer le repostory github du SDK
+Chaque étape est lancée par un clic : rien ne s'enchaîne automatiquement. Un bandeau en haut de la fenêtre indique l'état de chaque étape (✔ présent, ○ absent, ⚠ périmé, ⚙ en cours).
+
+## Fonctions
+
+| Onglet | Rôle |
+|---|---|
+| **0. Guides & Dossiers** | Explorateur du projet, lecture des guides `.md` / `.pdf`, ouverture du dernier export. |
+| **1. Captures (.bag)** | Choix du `.bag` actif, explorateur de fichiers (sous-dossiers, renommer, supprimer), lecteur avec découpe IN/OUT. |
+| **2. Data (.txt / .npz)** | Extraction du squelette 3D (MediaPipe, ou YOLO + BoT-SORT + MediaPipe pour 1 à 4 corps), contrôle de la capture, nettoyage. |
+| **3. Models 3D Rig** | Squelette nettoyé → `.bvh`, ou `.blend` animé (mannequin ou modèle riggé, rig Mixamo par défaut), avec exports `.fbx` / `.glb`. Blender tourne en arrière-plan. |
+| **4. Point Cloud** | Nuages de points et maillages (`.txt`, `.obj`, `.glb`, `.fbx`). *En cours de développement.* |
+
+État actuel : MediaPipe validé ; YOLO multi-corps à tester ; onglet 4 à construire.
+
+## Prérequis
+
+- Caméra **Orbbec Femto Bolt**, alimentation 12 V, port USB 3.x.
+- Windows, **Python 3.12** (64 bits, avec Tkinter) dans un environnement virtuel.
+- **Orbbec SDK** (Orbbec Viewer) et module `pyorbbecsdk` compilé pour Python 3.12.
+- **Blender 4.2 ou 5.0**, installé dans `C:\Program Files\Blender Foundation\` (détecté automatiquement, sinon à indiquer dans l'onglet 3).
+- Paquets Python : `numpy`, `opencv-python`, `scipy`, `mediapipe`, `ultralytics`, `lap`, `rosbags`, `lz4`. Facultatif : `send2trash` (suppression vers la corbeille).
+
+L'installation complète (SDK, compilation de `pyorbbecsdk`, arborescence) est détaillée dans le guide 1 de `archives\`.
+
+## Démarrage rapide
+
+1. Capturez avec Orbbec Viewer : flux **Color** et **Depth** activés, 1 à 2 secondes de champ vide au début, tête et pieds toujours visibles. Enregistrez dans `captures\bag\`.
+2. Lancez l'interface :
+   ```powershell
+   cd PROJETS\scripts
+   python orbbec_studio.py [fichier.bag]
+   ```
+   (ou le raccourci `Lancer_Studio_Orbbec.bat`).
+3. **Onglet 1** : choisissez le `.bag`, découpez le geste utile avec le lecteur (`[` IN, `]` OUT, `s` pour exporter).
+4. **Onglet 2** : choisissez le détecteur, cliquez **Extraire**, puis **Vérifier la capture**, puis **Nettoyer**.
+5. **Onglet 3** : choisissez la cible (modèle, mannequin ou BVH), cliquez **Générer**. Les fichiers arrivent dans `exports\`.
+
+## Arborescence
+
 ```
-git clone https://github.com/orbbec/pyorbbecsdk.git
+PROJETS\
+├── captures\
+│   ├── bag\          # captures brutes et découpées (.bag)
+│   ├── npx\          # squelettes (skeleton_3d_*.npz, *_clean.npz) et séquences
+│   └── txt\          # nuages de points (trame unique)
+├── exports\          # blend\  fbx\  glb\  obj\  bvh\
+├── assets\3Dmodels\  # modèles riggés (Y_Bot Mixamo, Rigify perso…)
+├── archives\         # guides et tutoriels
+└── scripts\
+    ├── orbbec_studio.py        # lanceur
+    ├── orbbec_studio\          # interface (app, runner, contexte, thème, widgets)
+    │   └── modules\            # un module par onglet + registry.py
+    ├── orbbec_core\            # bibliothèque de traitement (extraction, format npz)
+    ├── extraction\ modeles3d\  # implémentations des scripts autonomes
+    ├── outils\selftest_onglets.py
+    └── CONTRAT.md
 ```
-- Copier les executables compilés (3 fichiers, 1 dossier)
-Copier le contenu du dossier assets/pyd_dll dans le dossier pyorbbecsdk  
-Copier le contenu du dossier assets/pyd_dll dans le dossier .venv312/Lib/site-packages  
-Enlever l'extension .tmp du fichier pyorbbecsdk.pyd
 
------------------------
+## Architecture
 
+- **Scripts autonomes** : tout le traitement vit dans des scripts Python utilisables en ligne de commande. L'interface ne fait que les piloter.
+- **Un module par onglet** (`orbbec_studio\modules\`, classe `Module`). L'ordre des onglets est défini dans `modules\registry.py`.
+- **`ScriptRunner`** : lance un script à la fois, affiche sa sortie dans la console, bouton d'arrêt d'urgence, callbacks `on_success` et `on_done(rc, lignes)`.
+- **Contexte partagé** (`ctx`) : clés `bag`, `skel`, `clean`, `bvh` et événements entre onglets. Les onglets ne se connaissent pas.
 
-fichier d'install .md à afficher avec ctrl+maj+v (natif linux, windows sous vscode)
-Releases · orbbec/OrbbecSDK · GitHubhttps://github.com/orbbec/OrbbecSDK_v2/releases télécharger le version OrbbecSDK_v2.10.6_win64.exe pour windows 11Installer le logiciel le démarrer mais pour l'utiliser il faut une caméra
+Les règles de collaboration entre onglets sont dans [`CONTRAT.md`](scripts/CONTRAT.md).
 
+## Tests
 
+```powershell
+python outils\selftest_onglets.py            # tous les onglets
+python outils\selftest_onglets.py extract rig
+```
 
+Le selftest vérifie que chaque module compile et que les scripts appelés existent et acceptent les options utilisées par l'interface.
 
+## Outil externe
 
+L'outil mocap sur fichiers `.bvh` est une application **indépendante** : le dépôt ne fait qu'écrire les `.bvh` dans `exports\bvh\`.
 
-Copier les 3 fichiers dans .venv312/Lib/site-packages
-depthengine.dll
-OrbbecSDK.dll
-pyorbbecsdk.pyd
-Copier l'arborescences PROJETS (1 exemple de .bag et scripts)Aller dans le dossier PROJETS/scriptslancer l'interface : python orbbec_studio_gui.py
-présence : Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.DisplayName -like "*Visual C++*Redistributable*" } | Select-Object DisplayName, DisplayVersionmaj winget install Microsoft.VCRedist.2015+.x64vérification : D:\ETIENNE\orbbec\.venv312\Scripts\python.exe -c "import pyorbbecsdk; print(pyorbbecsdk.__file__)"
+## Licence
+
+À préciser.
